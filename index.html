@@ -103,7 +103,7 @@ label.card:has(input:checked)::after{
 
 .helper{display:flex;align-items:center;gap:10px;margin-top:12px;min-height:86px}
 #buddyBtn{background:none;padding:0;flex:none;line-height:0;border-radius:20px}
-#buddyBtn svg{width:92px;height:103px;overflow:visible;animation:idle 3.2s ease-in-out infinite}
+#buddyBtn svg{width:92px;height:103px;overflow:visible}
 #bubble{position:relative;flex:1;background:#fff;color:var(--tinte);border-radius:18px;padding:10px 16px;font-size:clamp(16px,2.2vw,20px);font-weight:500;border:4px solid transparent;box-shadow:0 6px 16px rgba(0,0,0,.22)}
 #bubble::before{content:'';position:absolute;left:-12px;top:50%;margin-top:-9px;border:9px solid transparent;border-right-color:#fff;border-left:0;width:0}
 #bubble.good{border-color:var(--tanne)}
@@ -152,7 +152,7 @@ label.card:has(input:checked)::after{
 .friend .desc{font-size:15px;font-weight:500;color:#4a5a7a}
 .corner{position:absolute;top:8px;right:0}
 .host{display:flex;align-items:center;gap:14px;width:100%;max-width:720px;justify-content:center;text-align:left}
-.host svg{width:92px;height:103px;flex:none;overflow:visible;animation:idle 3.2s ease-in-out infinite}
+.host svg{width:92px;height:103px;flex:none;overflow:visible}
 .speech{position:relative;background:#fff;color:var(--tinte);border-radius:20px;padding:11px 18px;font-size:clamp(16px,2.2vw,20px);font-weight:500;box-shadow:0 6px 16px rgba(0,0,0,.22);min-width:0}
 .speech::before{content:'';position:absolute;left:-11px;top:50%;margin-top:-9px;border:9px solid transparent;border-right:11px solid #fff;border-left:0}
 .speech b{font-weight:800}
@@ -170,7 +170,6 @@ label.card:has(input:checked)::after{
 .host svg.yay{animation:yay .95s ease-out}
 .oh{animation:oh .7s ease-in-out}
 #buddyBtn.yay,#buddyBtn.oh{transform-origin:50% 90%}
-.bob{animation:bob 1.5s ease-in-out infinite}
 .fly{position:fixed;left:-21px;top:-21px;width:42px;height:42px;z-index:30;pointer-events:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
 .fly svg{width:100%;height:100%}
 .spark{position:fixed;left:-7px;top:-7px;width:14px;height:14px;z-index:29;pointer-events:none;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
@@ -186,26 +185,25 @@ label.card:has(input:checked)::after{
 button.present:hover svg{animation:oh .7s}
 button.present.wiggle svg{animation:wiggle .42s linear}
 .present.open{width:84px;background:var(--schnee);color:var(--tinte);border-radius:14px;padding:4px 2px;font-size:13px;font-weight:800;line-height:1.1;animation:pop .45s cubic-bezier(.2,1.8,.4,1)}
-.toy{font-size:34px;line-height:1.15;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.toy{display:grid;place-items:center;height:44px}
+.present .toy svg,.shelf .toy svg{width:44px;height:44px}
 #gifts{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 .gtop{display:flex;align-items:center;gap:12px;width:100%;justify-content:space-between}
 .gtop h2{font-size:clamp(25px,4vw,36px);font-weight:800}
 .shelf{list-style:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;width:100%;max-width:880px}
 .shelf li{position:relative;background:var(--schnee);color:var(--tinte);border-radius:16px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;font-size:13px;font-weight:800;line-height:1.15;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 .shelf li.empty{background:rgba(255,255,255,.13);color:#cfe0ff;font-weight:500;box-shadow:none}
-.shelf li.empty .toy{font-family:'Baloo',sans-serif;font-weight:800}
+.shelf li.empty .toy{font-size:30px;font-weight:800}
 .shelf li b{position:absolute;top:-6px;right:-4px;background:var(--beere);color:#fff;border-radius:999px;padding:0 6px;font-size:12px}
 .shelf li.fresh{box-shadow:0 0 0 4px var(--gold);animation:pop .55s cubic-bezier(.2,1.8,.4,1)}
 #foundText{font-weight:800;font-size:18px}
 .quiet{background:none;color:#cfe0ff;text-decoration:underline;font-size:15px;padding:6px}
 #resetAsk{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
-@keyframes idle{50%{transform:translateY(-4px)}}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
 @keyframes yay{0%,100%{transform:none}20%{transform:translateY(-18px) rotate(-8deg)}40%{transform:translateY(0) scale(1.08,.92)}62%{transform:translateY(-11px) rotate(8deg)}82%{transform:none}}
 @keyframes oh{25%{transform:rotate(-9deg)}50%{transform:rotate(8deg)}75%{transform:rotate(-4deg)}}
 @keyframes wiggle{20%{transform:rotate(-14deg) scale(1.08)}45%{transform:rotate(13deg) scale(1.12)}70%{transform:rotate(-9deg) scale(1.16)}}
 @keyframes bump{35%{transform:scale(1.32) rotate(-5deg)}65%{transform:scale(.94)}}
-@keyframes bob{50%{transform:translateY(-9px)}}
 @keyframes hopin{from{opacity:0;transform:translateY(46px) scale(.7)}}
 @keyframes drop{from{opacity:0;transform:translateY(-90px)}}
 @keyframes say{from{transform:scale(.96)}}
@@ -518,12 +516,73 @@ const ART = {
 const F = () => FRIENDS[S.friend];
 
 /* Überraschungen, die in den Geschenken stecken */
+/* Selbst gezeichnet statt Emojis: Neue Emojis fehlen auf älteren Geräten (nur ein Rechteck). */
+const TOYS = {
+  teddy: `<g stroke="#6e3f16" stroke-width="1.6"><ellipse cx="24" cy="37" rx="11" ry="9" fill="#b9732f"/><circle cx="12" cy="33" r="4.5" fill="#b9732f"/><circle cx="36" cy="33" r="4.5" fill="#b9732f"/><circle cx="15" cy="43" r="4.5" fill="#b9732f"/><circle cx="33" cy="43" r="4.5" fill="#b9732f"/>
+    <circle cx="13" cy="9" r="6" fill="#b9732f"/><circle cx="35" cy="9" r="6" fill="#b9732f"/><circle cx="24" cy="18" r="13" fill="#b9732f"/></g>
+    <circle cx="13" cy="9" r="2.6" fill="#f0c995"/><circle cx="35" cy="9" r="2.6" fill="#f0c995"/><ellipse cx="24" cy="23" rx="6.5" ry="5" fill="#f0c995"/><ellipse cx="24" cy="38" rx="5.5" ry="5" fill="#f0c995"/>
+    <circle cx="19" cy="16" r="1.9" fill="#1b2a47"/><circle cx="29" cy="16" r="1.9" fill="#1b2a47"/><ellipse cx="24" cy="21" rx="2.6" ry="2" fill="#1b2a47"/><path d="M24 23v3m-3 0q3 2 6 0" stroke="#1b2a47" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <path d="M24 30.500l-8-3.500v7Zm0 0l8-3.500v7Z" fill="#d42f45"/><circle cx="24" cy="30.500" r="2.4" fill="#8e1226"/>`,
+  train: `<circle cx="13" cy="7" r="3.5" fill="#dfe8f7"/><circle cx="20" cy="5" r="4.5" fill="#eef3fc"/>
+    <g stroke="#1b2a47" stroke-width="1.6" stroke-linejoin="round"><path d="M9 11h9l-2 9h-5Z" fill="#1b2a47"/><rect x="4" y="18" width="26" height="17" rx="5" fill="#23915f"/><rect x="27" y="11" width="16" height="24" rx="2" fill="#d42f45"/><rect x="24" y="7" width="22" height="6" rx="2.5" fill="#f5b932"/>
+    <rect x="31" y="16" width="8" height="8" rx="1.5" fill="#bfe1ff"/><path d="M4 33l-2 7h9v-7Z" fill="#f5b932"/>
+    <circle cx="14" cy="38" r="5.5" fill="#2f3d5e"/><circle cx="26" cy="39" r="4.5" fill="#2f3d5e"/><circle cx="37" cy="38" r="5.5" fill="#2f3d5e"/></g>
+    <g fill="#f5b932"><circle cx="14" cy="38" r="1.8"/><circle cx="26" cy="39" r="1.5"/><circle cx="37" cy="38" r="1.8"/></g><path d="M11 18v17M20 18v17" stroke="#f5b932" stroke-width="2"/>`,
+  sled: `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 38h30q10 0 10-9 0-7-7-7-5 0-4 5" stroke="#7f8aa3" stroke-width="4"/>
+    <path d="M12 24v14M30 24v14" stroke="#8a5423" stroke-width="4"/></g>
+    <rect x="5" y="18" width="32" height="8" rx="3" fill="#d9954a" stroke="#6e3f16" stroke-width="1.6"/><path d="M8 22h26" stroke="#6e3f16" stroke-width="1.2"/>
+    <path d="M37 20q9-2 8-10" stroke="#d42f45" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+  skates: `<g stroke="#1b2a47" stroke-width="1.6" stroke-linejoin="round"><path d="M10 8h16l1 14c8 2 16 4 16 10 0 3-2 4-5 4H10Z" fill="#d42f45"/><rect x="8" y="4" width="20" height="8" rx="4" fill="#fff"/></g>
+    <path d="M19 15l9 3m-9 3l9 3m-9-9l8 9" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M14 36v7m20-7v7" stroke="#7f8aa3" stroke-width="3.4"/><path d="M7 43h32q6 0 6-6" stroke="#7f8aa3" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  cookie: `<path d="M24 44C8 33 3 24 3 16.500a11 11 0 0121-5 11 11 0 0121 5C45 24 40 33 24 44Z" fill="#d99a4e" stroke="#8a5423" stroke-width="2"/>
+    <path d="M24 37C13 29 9 23 9 17a5.500 5.500 0 0111-1.500l4 4 4-4A5.500 5.500 0 0139 17c0 6-4 12-15 20Z" fill="#fff"/>
+    <g stroke-width="2.6" stroke-linecap="round"><path d="M14 18l3 2M31 19l3-2M20 28l3-1M28 26l1 3" stroke="#d42f45"/><path d="M19 23l1 3M30 31l-2 1M24 25v0M35 22l-1 2" stroke="#23915f"/></g>`,
+  bell: `<circle cx="24" cy="41" r="4.5" fill="#c58a14" stroke="#7a5200" stroke-width="1.6"/>
+    <path d="M24 9c-9 0-12 7-12 15 0 6-2 9-6 11v4h36v-4c-4-2-6-5-6-11 0-8-3-15-12-15Z" fill="#f5b932" stroke="#7a5200" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M17 29V22q0-6 4-8" stroke="#ffe9a6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M8 35h32" stroke="#c58a14" stroke-width="2"/>
+    <path d="M24 9L12 3v12Zm0 0l12-6v12Z" fill="#d42f45" stroke="#8e1226" stroke-width="1.4" stroke-linejoin="round"/><circle cx="24" cy="9" r="3.5" fill="#8e1226"/>`,
+  trumpet: `<rect x="11" y="23" width="21" height="14" rx="7" fill="none" stroke="#7a5200" stroke-width="6"/><rect x="11" y="23" width="21" height="14" rx="7" fill="none" stroke="#f5b932" stroke-width="3"/>
+    <g stroke="#7a5200" stroke-width="1.6" stroke-linejoin="round"><path d="M15 12v9m7-9v9m7-9v9" stroke-width="4" /><path d="M12 11h6m1 0h6m1 0h6" stroke-width="3" stroke-linecap="round"/>
+    <rect x="2" y="19" width="4" height="9" rx="1.5" fill="#c58a14"/><path d="M6 21h24c6 0 9-6 16-9v23c-7-3-10-9-16-9H6Z" fill="#f5b932"/></g>
+    <path d="M10 23h20" stroke="#ffe9a6" stroke-width="1.6" stroke-linecap="round"/>`,
+  ball: `<circle cx="24" cy="24" r="20" fill="#fff" stroke="#1b2a47" stroke-width="2"/>
+    <path d="M24 16l7.600 5.500-2.900 9h-9.400l-2.900-9Z" fill="#1b2a47"/>
+    <path d="M24 16V5M31.600 21.500l10.500-3.800M28.700 30.500l6.600 9.300M19.300 30.500l-6.600 9.300M16.400 21.500L5.900 17.700" stroke="#1b2a47" stroke-width="1.8"/>
+    <path d="M18 5q6 7 12 0ZM42 14q-7 4 1.500 12ZM38 39q-8-3-8 4ZM10 39q8-3 8 4ZM6 14q7 4-1.500 12Z" fill="#1b2a47"/>`,
+  puzzle: `<path d="M7 14h11c-3-5-1-10 5-10s8 5 5 10h9v8c5-3 9-1 9 4.500S42 34 37 31v13H7V31c5 3 9 1 9-3.500S12 21 7 24Z" fill="#23915f" stroke="#0d4a30" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M11 18h8M11 18v3" stroke="#8fe0ba" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+  books: `<g stroke="#1b2a47" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="33" width="38" height="11" rx="2" fill="#2f66c9"/><rect x="9" y="22" width="33" height="11" rx="2" fill="#d42f45"/><rect x="6" y="11" width="32" height="11" rx="2" fill="#23915f"/></g>
+    <g fill="#fff"><rect x="30" y="35.500" width="11" height="6"/><rect x="29" y="24.500" width="11" height="6"/><rect x="25" y="13.500" width="11" height="6"/></g>
+    <path d="M11 33v11M15 22v11M12 11v11" stroke="#f5b932" stroke-width="2.6"/><path d="M19 11V4h7v7l-3.500-2.500Z" fill="#f5b932"/>`,
+  paint: `<rect x="3" y="15" width="42" height="29" rx="5" fill="#2f3d5e" stroke="#10182e" stroke-width="1.6"/>
+    <g stroke="#fff" stroke-width="1.4"><circle cx="11" cy="24" r="4.200" fill="#d42f45"/><circle cx="20" cy="24" r="4.200" fill="#f28c28"/><circle cx="29" cy="24" r="4.200" fill="#ffd23f"/><circle cx="38" cy="24" r="4.200" fill="#fff"/>
+    <circle cx="11" cy="35" r="4.200" fill="#23915f"/><circle cx="20" cy="35" r="4.200" fill="#2f9be0"/><circle cx="29" cy="35" r="4.200" fill="#2f55c9"/><circle cx="38" cy="35" r="4.200" fill="#8440ad"/></g>
+    <path d="M9 12L34 5" stroke="#d9954a" stroke-width="4" stroke-linecap="round"/><path d="M33 5.300l6-1.700" stroke="#a8b4cc" stroke-width="5"/><path d="M38 1.800q9-2 7 3-3 3-6 1Z" fill="#d42f45"/>`,
+  kite: `<path d="M24 34q-9 4 0 7t-3 6" stroke="#7f8aa3" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M17 39l-4-2v5Zm0 0l4-1v5ZM25 44l-4-2v5Zm0 0l4-2v5Z" fill="#8440ad"/>
+    <path d="M24 2v16H8Z" fill="#d42f45"/><path d="M24 2l16 16H24Z" fill="#f5b932"/><path d="M8 18h16v18Z" fill="#23915f"/><path d="M24 18h16L24 36Z" fill="#2f66c9"/>
+    <path d="M24 2l16 16-16 18L8 18ZM24 2v34M8 18h32" stroke="#1b2a47" stroke-width="1.6" fill="none" stroke-linejoin="round"/>`,
+  socks: `<path d="M22 6h17v17l2 7c3 9-6 14-13 9l-8-6 2-8Z" fill="#23915f" stroke="#0d4a30" stroke-width="1.6" stroke-linejoin="round"/><rect x="21" y="3" width="19" height="7" rx="3" fill="#fff" stroke="#0d4a30" stroke-width="1.6"/>
+    <path d="M8 10h17v19l-8 12c-6 9-19 1-13-8l4-6Z" fill="#d42f45" stroke="#8e1226" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M8 18h17M8 24h17" stroke="#fff" stroke-width="2.6"/><path d="M4.500 34q7 0 9 10-6 3-9-2t0-8Z" fill="#fff"/><rect x="7" y="7" width="19" height="7" rx="3" fill="#fff" stroke="#8e1226" stroke-width="1.6"/>`,
+  lolly: `<rect x="22" y="28" width="4" height="19" rx="2" fill="#fff" stroke="#7f8aa3" stroke-width="1.4"/><circle cx="24" cy="19" r="17" fill="#fff" stroke="#8e1226" stroke-width="1.8"/>
+    <path d="M24 19c2-1 4 1 3 3s-5 3-7 0-1-8 4-9 10 2 10 7-4 11-11 11-13-5-12-12 6-13 14-13" stroke="#d42f45" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M24 39l-10-5v10Zm0 0l10-5v10Z" fill="#23915f"/><circle cx="24" cy="39" r="3" fill="#0d4a30"/>`,
+  drum: `<g stroke="#8a5423" stroke-width="3" stroke-linecap="round"><path d="M7 4l20 17M41 4L21 21"/></g><g fill="#d9954a" stroke="#6e3f16" stroke-width="1.4"><circle cx="7" cy="4" r="3"/><circle cx="41" cy="4" r="3"/></g>
+    <path d="M6 22v16c0 4 8 7 18 7s18-3 18-7V22Z" fill="#d42f45" stroke="#8e1226" stroke-width="1.6"/>
+    <path d="M7 27l6 13 6-11 5 13 5-13 6 11 6-13" stroke="#f5b932" stroke-width="2" fill="none" stroke-linejoin="round"/>
+    <ellipse cx="24" cy="22" rx="18" ry="6.500" fill="#fdf6e6" stroke="#f5b932" stroke-width="3"/>`,
+  star: `<path d="M24 3l5.800 13.900 15 1.300-11.400 9.800 3.500 14.700L24 34.800l-12.900 7.900 3.500-14.700L3.200 18.200l15-1.300Z" fill="#ffd23f" stroke="#b77900" stroke-width="2.200" stroke-linejoin="round"/>
+    <path d="M24 11l-3.200 9.500-8.800 1" stroke="#fff3bd" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M41 3v8M37 7h8M7 35v6M4 38h6" stroke="#f5b932" stroke-width="2" stroke-linecap="round"/>`
+};
 const ITEMS = [
-  ['teddy', '🧸', 'Teddybär', 'ein Teddybär'], ['train', '🚂', 'Eisenbahn', 'eine Eisenbahn'], ['sled', '🛷', 'Schlitten', 'ein Schlitten'], ['skates', '⛸️', 'Schlittschuhe', 'Schlittschuhe'],
-  ['cookie', '🍪', 'Plätzchen', 'ein Plätzchen'], ['bell', '🔔', 'Glöckchen', 'ein Glöckchen'], ['trumpet', '🎺', 'Trompete', 'eine Trompete'], ['ball', '⚽', 'Fußball', 'ein Fußball'],
-  ['puzzle', '🧩', 'Puzzle', 'ein Puzzle'], ['books', '📚', 'Bücher', 'Bücher'], ['paint', '🎨', 'Malkasten', 'ein Malkasten'], ['kite', '🪁', 'Drachen', 'ein Drachen'],
-  ['socks', '🧦', 'Wollsocken', 'Wollsocken'], ['lolly', '🍭', 'Lutscher', 'ein Lutscher'], ['drum', '🥁', 'Trommel', 'eine Trommel'], ['star', '🌟', 'Goldstern', 'ein Goldstern']
-];
+  ['teddy', 'Teddybär', 'ein Teddybär'], ['train', 'Eisenbahn', 'eine Eisenbahn'], ['sled', 'Schlitten', 'ein Schlitten'], ['skates', 'Schlittschuh', 'ein Schlittschuh'],
+  ['cookie', 'Plätzchen', 'ein Plätzchen'], ['bell', 'Glöckchen', 'ein Glöckchen'], ['trumpet', 'Trompete', 'eine Trompete'], ['ball', 'Fußball', 'ein Fußball'],
+  ['puzzle', 'Puzzle', 'ein Puzzle'], ['books', 'Bücher', 'Bücher'], ['paint', 'Malkasten', 'ein Malkasten'], ['kite', 'Drachen', 'ein Drachen'],
+  ['socks', 'Wollsocken', 'Wollsocken'], ['lolly', 'Lutscher', 'ein Lutscher'], ['drum', 'Trommel', 'eine Trommel'], ['star', 'Goldstern', 'ein Goldstern']
+].map(([id, name, phrase]) => [id, `<svg viewBox="0 0 48 48" aria-hidden="true">${TOYS[id]}</svg>`, name, phrase]);
 const WRAPS = [['#c8273e', '#f5b932'], ['#1d7a53', '#e2384f'], ['#2f66c9', '#e4ecf8'], ['#8440ad', '#f5b932'], ['#e2a31c', '#c8273e']];
 function giftSVG(i) {
   const [c, r] = WRAPS[i % WRAPS.length];
@@ -739,18 +798,11 @@ function render() {
   }
 
   /* Fäden (liegen hinter den Zahlen) */
-  const swing = it => (calm || S.dragging) ? null : {
-    attributeName: 'transform', type: 'rotate', dur: '3.6s', repeatCount: 'indefinite',
-    begin: `-${(it.idx || 0) * 0.9}s`, values: `-1.6 ${x(it.pos)} ${LY};1.6 ${x(it.pos)} ${LY};-1.6 ${x(it.pos)} ${LY}`,
-    calcMode: 'spline', keySplines: '.45 0 .55 1;.45 0 .55 1', keyTimes: '0;.5;1'
-  };
   items.forEach(it => {
     if (it.loose) return;
     it.y = cy0 + it.tier * gap;
     const line = el('line', { x1: x(it.pos), y1: LY, x2: x(it.pos), y2: it.y - it.r - 3, stroke: it.ghost ? '#8b9bb8' : '#b07c14', 'stroke-width': 2.4, 'stroke-dasharray': it.ghost ? '4 5' : 'none' }, svg);
     it.string = line;
-    const a = !it.ghost && swing(it);
-    if (a) el('animateTransform', a, line);
   });
 
   /* Beschriftung */
@@ -786,7 +838,7 @@ function render() {
     if (it.loose) {
       const y = cy0 + gap * 0.45;
       el('ellipse', { cx: W / 2, cy: y + it.r + 6, rx: it.r * 1.7, ry: 8, fill: '#c9d8ee' }, svg);
-      bauble(el('g', { class: 'bob' }, svg), W / 2, y, it.r + 4, it.label, it.color);
+      bauble(svg, W / 2, y, it.r + 4, it.label, it.color);
       const hint = { 'font-size': W < 560 ? 16 : 19, 'font-weight': 700, fill: '#4a5a7a' };
       txt(svg, W / 2 - it.r - 16, y + 6, 'Zieh mich', Object.assign({}, hint, { 'text-anchor': 'end' }));
       txt(svg, W / 2 + it.r + 16, y + 6, 'an den Strahl!', Object.assign({}, hint, { 'text-anchor': 'start' }));
@@ -800,8 +852,6 @@ function render() {
       return;
     }
     const g = it.node = bauble(svg, px, it.y, it.r, it.label, it.color);
-    const a = swing(it);
-    if (a) el('animateTransform', a, g);
     if (S.mode === 'elf') {
       g.dataset.idx = it.idx;
       if (!S.done && !it.mark) {
@@ -839,7 +889,7 @@ const HANG = [[0, -1, 0, 0], [.07, -.7, 0, 1], [.24, .09, 9, 1], [.36, -.05, -7,
 const turns = list => list.map(a => ({ transform: `rotate(${a}deg)` }));
 function animateItems(items, G) {
   const fx = S.fx;
-  if (!fx) return;
+  if (!fx || S.mode === 'elf') return; /* beim Wichtel-Streich bleiben alle Kugeln ruhig */
   items.filter(it => !it.loose && it.node).sort((a, b) => a.pos - b.pos).forEach((it, order) => {
     const px = G.x(it.pos), pivot = `${px}px ${G.LY}px`, mine = (it.idx || 0) === fx.idx;
     if (it.ghost) { motion(it.node, [{ opacity: 0 }, { opacity: 1 }], 600, 0, fx.at, pivot); return; }
@@ -1096,12 +1146,9 @@ function tapBauble(i) {
     say(message(from), kind);
     finishTask(result);
     S.fx = null;
-    glide(from, bad.value, v => { bad.pos = v; }, () => {
-      S.ghost = from; S.revealed = true;
-      play(result === 'none' ? 'swing' : 'cheer', T.wrong);
-      render();
-      if (result !== 'none') reward(T.wrong);
-    });
+    bad.pos = bad.value; S.ghost = from; S.revealed = true;
+    render();
+    if (result !== 'none') reward(T.wrong);
   };
   if (i === T.wrong) {
     sndGood();
@@ -1110,7 +1157,7 @@ function tapBauble(i) {
     S.tries++;
     b.mark = 'ok';
     sndTry(); react('oh');
-    if (S.tries < 2) { say(`${F().comfort} Die <b>${b.value}</b> hängt richtig. ${LEVELS[S.level].short}`, 'try'); play('shake', i); render(); }
+    if (S.tries < 2) { say(`${F().comfort} Die <b>${b.value}</b> hängt richtig. ${LEVELS[S.level].short}`, 'try'); render(); }
     else reveal('none', from => `Die <b>${bad.value}</b> war’s, sie hing bei ${from}. Richtig: ${explain(bad.value)}`, 'try');
   }
 }
@@ -1351,7 +1398,6 @@ function drawHero() {
     const g = el('g', {}, svg);
     el('line', { x1: px, y1: 24, x2: px, y2: y, stroke: '#e8b96a', 'stroke-width': 2.5 }, g);
     bauble(g, px, y + 24, 27, i * 100, c);
-    if (!calm) el('animateTransform', { attributeName: 'transform', type: 'rotate', dur: '4s', begin: `-${n * 1.3}s`, repeatCount: 'indefinite', values: `-3 ${px} 24;3 ${px} 24;-3 ${px} 24` }, g);
   });
 }
 
@@ -1422,7 +1468,7 @@ function snow() {
     const b = document.createElement('button');
     b.className = 'key';
     b.type = 'button';
-    if (k === 'del') { b.classList.add('del'); b.textContent = '⌫'; b.setAttribute('aria-label', 'Löschen'); b.onclick = backspace; }
+    if (k === 'del') { b.classList.add('del'); b.innerHTML = '<svg viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h19v18H10L2 12ZM15 8l8 8M23 8l-8 8"/></svg>'; b.setAttribute('aria-label', 'Löschen'); b.onclick = backspace; }
     else if (k === 'ok') { b.classList.add('ok'); b.id = 'okKey'; b.textContent = '✓'; b.setAttribute('aria-label', 'Prüfen'); b.onclick = checkRead; }
     else { b.textContent = k; b.onclick = () => typeDigit(String(k)); }
     b.addEventListener('pointerdown', e => e.preventDefault());

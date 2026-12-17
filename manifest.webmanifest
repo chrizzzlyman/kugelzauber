@@ -1,0 +1,16 @@
+{
+  "name": "Kugelzauber am Tausenderstrahl",
+  "short_name": "Kugelzauber",
+  "description": "Zahlen bis 1000 am Zahlenstrahl ablesen und antragen",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1c3f",
+  "theme_color": "#0d2147",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -55,7 +55,9 @@ label.card:has(input:checked)::after{
 .card .stars{color:var(--gold-d);font-size:19px;letter-spacing:2px;line-height:1}
 .card .desc{font-size:15px;font-weight:500;line-height:1.25;color:#4a5a7a}
 .card svg{width:100%;max-width:190px;height:auto}
-.modes svg{width:64px;height:54px}
+.modes svg{width:64px;height:54px;flex:none}
+.modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.modes label.card{flex-direction:row;text-align:left;gap:12px;padding:6px 14px}
 .primary{
   background:linear-gradient(180deg,#e2384f,#bd1d35);color:#fff;font-size:26px;font-weight:800;border-radius:999px;padding:10px 46px;
   border:4px solid var(--gold);box-shadow:0 7px 0 #6d0c1d
@@ -80,6 +82,12 @@ label.card:has(input:checked)::after{
 #sackChip{display:flex;align-items:center;gap:6px;height:48px;padding:0 15px 0 11px;border-radius:999px;background:rgba(255,255,255,.16);font-size:21px;font-weight:800;flex:none}
 #sackChip svg{width:29px;height:29px}
 #sackChip.bump{animation:bump .55s}
+.stars3{display:inline-flex;gap:1px;align-items:center}
+#sackChip #meter svg{width:19px;height:19px}
+#meter{margin-right:3px}
+#nextGift{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-weight:800;font-size:17px}
+#nextGift svg{width:28px;height:28px}
+.plus .stars3 svg,.plus svg.star{width:20px;height:20px}
 
 .board{position:relative;background:var(--schnee);color:var(--tinte);border-radius:28px;padding:30px 12px 6px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
 .board::before{
@@ -104,7 +112,7 @@ label.card:has(input:checked)::after{
 .helper{display:flex;align-items:center;gap:10px;margin-top:12px;min-height:86px}
 #buddyBtn{background:none;padding:0;flex:none;line-height:0;border-radius:20px}
 #buddyBtn svg{width:92px;height:103px;overflow:visible}
-#bubble{position:relative;flex:1;background:#fff;color:var(--tinte);border-radius:18px;padding:10px 16px;font-size:clamp(16px,2.2vw,20px);font-weight:500;border:4px solid transparent;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+#bubble{position:relative;flex:1;min-width:0;background:#fff;color:var(--tinte);border-radius:18px;padding:10px 16px;font-size:clamp(16px,2.2vw,20px);font-weight:500;border:4px solid transparent;box-shadow:0 6px 16px rgba(0,0,0,.22)}
 #bubble::before{content:'';position:absolute;left:-12px;top:50%;margin-top:-9px;border:9px solid transparent;border-right-color:#fff;border-left:0;width:0}
 #bubble.good{border-color:var(--tanne)}
 #bubble.good::before{border-right-color:var(--tanne)}
@@ -128,6 +136,14 @@ label.card:has(input:checked)::after{
 #placebar .key{min-width:76px;padding:0 20px}
 #placebar .ok{font-size:23px;min-width:190px}
 #placebar svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+#poolbar{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+#pool{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));justify-items:center;gap:4px;width:100%;max-width:660px;padding:8px 10px;border-radius:22px;background:rgba(255,255,255,.16)}
+#pool button{width:100%;background:none;padding:0;line-height:0;border-radius:14px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#pool button svg{width:100%;max-width:74px;height:auto;pointer-events:none}
+#pool button.used,#pool button.away{visibility:hidden}
+#nbCheckBtn{font-size:23px;min-width:190px;padding:0 20px}
+.dragball{position:fixed;left:-38px;top:-48px;width:76px;z-index:40;pointer-events:none;filter:drop-shadow(0 8px 8px rgba(0,0,0,.35))}
+.dragball svg{width:100%;height:auto}
 #nextbar{padding-top:6px}
 
 /* ---------- Ende ---------- */
@@ -162,8 +178,9 @@ label.card:has(input:checked)::after{
 .legend span{display:inline-flex;align-items:center;gap:7px}
 .legend i{display:block;background:var(--tinte);border-radius:4px}
 .legend i.h{width:7px;height:28px} .legend i.z{width:3.5px;height:19px} .legend i.e{width:1.5px;height:11px}
-.plus{display:inline-flex;align-items:center;gap:3px;margin-left:8px;font-weight:800;color:var(--beere);white-space:nowrap}
-.plus svg{width:1.5em;height:1.5em}
+.nw{white-space:nowrap;font-style:normal}
+.plus{display:inline-block;margin-left:8px;font-weight:800;color:var(--beere)}
+.plus svg{width:1.5em;height:1.5em;vertical-align:-.45em}
 #bubble.say{animation:say .35s ease-out}
 .eye{animation:blink 4.3s infinite;transform-box:fill-box;transform-origin:center}
 .yay{animation:yay .95s ease-out}
@@ -184,6 +201,9 @@ label.card:has(input:checked)::after{
 .present svg{width:58px;height:58px}
 button.present:hover svg{animation:oh .7s}
 button.present.wiggle svg{animation:wiggle .42s linear}
+.present.next{width:70px;animation-delay:.9s}
+.present.next>svg{opacity:.6;filter:grayscale(.6)}
+.present.next .stars3 svg{width:19px;height:19px}
 .present.open{width:84px;background:var(--schnee);color:var(--tinte);border-radius:14px;padding:4px 2px;font-size:13px;font-weight:800;line-height:1.1;animation:pop .45s cubic-bezier(.2,1.8,.4,1)}
 .toy{display:grid;place-items:center;height:44px}
 .present .toy svg,.shelf .toy svg{width:44px;height:44px}
@@ -236,12 +256,18 @@ button.present.wiggle svg{animation:wiggle .42s linear}
   #peek span{font-size:14px}
   main{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
   .cards{gap:8px}
-  .modes{grid-template-columns:1fr}
-  .modes label.card{flex-direction:row;text-align:left;gap:12px;padding:6px 12px}
-  .modes label.card .txt{flex:1}
-  .modes svg{width:48px;height:42px;flex:none}
+  .modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .modes label.card{flex-direction:column;justify-content:center;text-align:center;gap:2px;padding:6px 4px}
+  .modes label.card .desc,.modes label.card br{display:none}
+  .modes svg{width:48px;height:40px;flex:none}
   .card .desc{font-size:14px}
   #progress{order:5;flex-basis:100%;justify-content:center}
+  #sackChip{gap:3px;padding:0 9px 0 7px;font-size:18px}
+  #sackChip #meter svg{width:14px;height:14px}
+  #sackChip #sackIcon svg{width:23px;height:23px}
+  .what{font-size:15px}
+  #whatLevel{font-size:15px!important}
+  #whatCount{font-size:13px}
   .topbar{margin-bottom:20px;row-gap:8px}
   .board{padding-left:6px;padding-right:6px;border-radius:22px}
   #start{padding-top:50px}
@@ -252,9 +278,30 @@ button.present.wiggle svg{animation:wiggle .42s linear}
   #hintBtn{font-size:15px;padding:8px 10px;border-radius:12px}
   #keypad{gap:7px}
   .key{height:56px;font-size:27px}
+  #poolbar{gap:8px}
+  #pool{grid-template-columns:repeat(4,minmax(0,1fr));max-width:320px;gap:0 2px;padding:4px 6px}
+  #pool button svg{max-width:52px}
+  #nbCheckBtn{height:46px;font-size:21px}
+  .pooltask .controls{margin-top:8px}
+  .pooltask .helper{min-height:0;margin-top:8px}
+  .pooltask #question{font-size:19px}
   #placebar{gap:10px}
   #placebar .key{min-width:62px;padding:0 14px}
   #placebar .ok{min-width:0;flex:1;max-width:230px}
+}
+@media (max-width:360px){
+  /* ganz kleine Handys: beim Aufhängen zählt jede Zeile */
+  .pooltask .legend{display:none}
+  .pooltask .helper{margin-top:4px}
+  .pooltask .controls{margin-top:4px}
+  .pooltask #pool button svg{max-width:46px}
+  .pooltask #nbCheckBtn{height:42px}
+  .topbar{gap:6px}
+  .topbar .iconbtn{width:40px;height:40px}
+  .what{min-width:80px!important}
+  .card .stars{font-size:15px;letter-spacing:0}
+  #sackChip{padding:0 7px 0 6px}
+  #sackChip #meter svg{width:12px;height:12px}
 }
 /* Flache Bildschirme (Handy quer, kleine Laptops) */
 @media (max-height:700px) and (min-width:641px){
@@ -264,6 +311,8 @@ button.present.wiggle svg{animation:wiggle .42s linear}
   .controls{margin-top:8px;min-height:104px}
   #keypad{gap:7px}
   .key{height:46px;font-size:24px}
+  #pool button svg{max-width:62px}
+  #poolbar{gap:7px}
   #hero{max-width:520px}
   #start{gap:9px}
 }
@@ -275,7 +324,8 @@ button.present.wiggle svg{animation:wiggle .42s linear}
   .iconbtn{width:40px;height:40px}
   .what{font-size:17px}
   #progress li,#progress li svg{width:17px;height:17px}
-  #sackChip{height:40px;font-size:18px}
+  #sackChip{height:40px;font-size:18px;gap:4px;padding:0 10px 0 8px}
+  #sackChip #meter svg{width:15px;height:15px}
   .friends{grid-template-columns:repeat(4,minmax(0,1fr))!important}
   .friend svg{max-width:80px!important}
   #welcome{gap:6px;padding-top:4px!important}
@@ -289,6 +339,10 @@ button.present.wiggle svg{animation:wiggle .42s linear}
   #hintBtn{font-size:14px;padding:6px 9px}
   .controls{grid-area:ctl;margin-top:0;min-height:0;justify-content:center}
   #keypad{grid-template-columns:repeat(3,1fr);gap:7px;max-width:184px}
+  #pool{grid-template-columns:repeat(3,minmax(0,1fr));max-width:184px;padding:4px;gap:2px}
+  #pool button svg{max-width:52px}
+  #poolbar{gap:7px}
+  #nbCheckBtn{min-width:0;width:100%;height:44px}
   .key{height:50px;font-size:25px}
   #placebar{flex-wrap:wrap;gap:10px}
   #placebar .key{min-width:80px;padding:0}
@@ -354,6 +408,7 @@ button.present.wiggle svg{animation:wiggle .42s linear}
         <label class="card"><input type="radio" name="mode" value="read" checked><svg data-icon="read" viewBox="0 0 64 54" aria-hidden="true"></svg><span class="txt"><span class="name">Ablesen</span><br><span class="desc">Welche Zahl hängt hier?</span></span></label>
         <label class="card"><input type="radio" name="mode" value="place"><svg data-icon="place" viewBox="0 0 64 54" aria-hidden="true"></svg><span class="txt"><span class="name">Aufhängen</span><br><span class="desc">Häng die Kugel an die richtige Stelle.</span></span></label>
         <label class="card"><input type="radio" name="mode" value="elf"><svg data-icon="elf" viewBox="0 0 64 54" aria-hidden="true"></svg><span class="txt"><span class="name">Wichtel-Streich</span><br><span class="desc">Eine Kugel hängt falsch. Findest du sie?</span></span></label>
+        <label class="card"><input type="radio" name="mode" value="nb"><svg data-icon="nb" viewBox="0 0 64 54" aria-hidden="true"></svg><span class="txt"><span class="name">Nachbarn</span><br><span class="desc" id="nbDesc">Häng die Nachbarhunderter auf oder trag sie ein.</span></span></label>
       </div>
     </fieldset>
     <button class="primary" id="startBtn">Los geht’s!</button>
@@ -369,7 +424,7 @@ button.present.wiggle svg{animation:wiggle .42s linear}
       <button class="iconbtn" id="homeBtn" aria-label="Zurück zum Start"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></button>
       <div class="what"><span id="whatLevel" style="font-size:20px;color:#fff;font-weight:800"></span><span id="whatCount"></span></div>
       <ol id="progress" aria-hidden="true"></ol>
-      <div id="sackChip" role="status" aria-label="Gesammelte Geschenke"><span id="sackIcon"></span><b id="sackNum">0</b></div>
+      <div id="sackChip" role="status"><span id="meter" class="stars3"></span><span id="sackIcon"></span><b id="sackNum">0</b></div>
       <button class="iconbtn soundBtn" aria-label="Töne an oder aus"></button>
     </div>
     <div class="board">
@@ -388,6 +443,10 @@ button.present.wiggle svg{animation:wiggle .42s linear}
         <button class="key" id="leftBtn" aria-label="Einen Strich nach links"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
         <button class="key ok" id="checkPlace">Prüfen</button>
         <button class="key" id="rightBtn" aria-label="Einen Strich nach rechts"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+      </div>
+      <div id="poolbar">
+        <div id="pool" role="group" aria-label="Kugeln zur Auswahl"></div>
+        <button class="key ok" id="nbCheckBtn">Prüfen</button>
       </div>
       <div id="nextbar"><button class="primary" id="nextBtn">Weiter</button></div>
     </div>
@@ -420,12 +479,13 @@ button.present.wiggle svg{animation:wiggle .42s linear}
       <svg id="sackArt" viewBox="0 0 100 112" aria-hidden="true"></svg>
       <p class="speech" id="sackBubble" aria-live="polite"></p>
     </div>
+    <p id="nextGift"><span class="stars3"></span><span></span></p>
     <button class="primary" id="openBtn">Auspacken</button>
     <p id="foundText"></p>
     <ul class="shelf" id="shelf"></ul>
     <div>
       <button class="quiet" id="resetBtn">Sammlung leeren</button>
-      <div id="resetAsk" hidden>Wirklich alle Geschenke löschen? <button class="secondary" id="resetYes">Ja, löschen</button><button class="secondary" id="resetNo">Nein</button></div>
+      <div id="resetAsk" hidden>Wirklich alle Geschenke und Sterne löschen? <button class="secondary" id="resetYes">Ja, löschen</button><button class="secondary" id="resetNo">Nein</button></div>
     </div>
   </section>
 </main>
@@ -465,7 +525,7 @@ function tickStyle(v) {
   if (v % 10 === 0) return { h: v % 50 === 0 ? 20 : 17, w: 3.4 };
   return { h: v % 5 === 0 ? 12 : 8, w: 1.4 };
 }
-const MODES = { read: 'Ablesen', place: 'Aufhängen', elf: 'Wichtel-Streich' };
+const MODES = { read: 'Ablesen', place: 'Aufhängen', elf: 'Wichtel-Streich', nb: 'Nachbarn' };
 const FRIENDS = {
   rentier:   { name: 'Rasmus', kind: 'das Rentier', greet: 'Ich ziehe den Geschenkeschlitten. Was wollen wir üben?', praise: ['Rentierstark!', 'Mein Geweih wackelt vor Freude!', 'Richtig! Flott wie mein Schlitten!', 'Spitze!'], comfort: 'Nicht schlimm, ich stolpere auch mal.' },
   wichtel:   { name: 'Wanda', kind: 'das Wichtelmädchen', greet: 'In der Werkstatt warten Geschenke auf dich. Was üben wir?', praise: ['Wichtelstark!', 'Hihi, genau richtig!', 'Zauberhaft gelöst!', 'Klasse gemacht!'], comfort: 'Macht nichts, Wichtel üben auch.' },
@@ -575,15 +635,66 @@ const TOYS = {
     <ellipse cx="24" cy="22" rx="18" ry="6.500" fill="#fdf6e6" stroke="#f5b932" stroke-width="3"/>`,
   star: `<path d="M24 3l5.800 13.900 15 1.300-11.400 9.800 3.500 14.700L24 34.800l-12.900 7.900 3.500-14.700L3.200 18.200l15-1.300Z" fill="#ffd23f" stroke="#b77900" stroke-width="2.200" stroke-linejoin="round"/>
     <path d="M24 11l-3.200 9.500-8.800 1" stroke="#fff3bd" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M41 3v8M37 7h8M7 35v6M4 38h6" stroke="#f5b932" stroke-width="2" stroke-linecap="round"/>`
+    <path d="M41 3v8M37 7h8M7 35v6M4 38h6" stroke="#f5b932" stroke-width="2" stroke-linecap="round"/>`,
+  doll: `<g stroke="#1b2a47" stroke-width="1.4" stroke-linejoin="round"><path d="M13 15q-8 7-5 17 6 0 8-7ZM35 15q8 7 5 17-6 0-8-7Z" fill="#f2a62d"/><path d="M19 40v6m10-6v6" stroke="#e9b48c" stroke-width="4" stroke-linecap="round"/><path d="M18 26h12l8 16H10Z" fill="#d42f45"/><circle cx="24" cy="17" r="11" fill="#ffdcc0"/><path d="M13 17q0-14 11-14t11 14q-7-1-11-7-3 6-11 7Z" fill="#f2a62d"/></g>
+    <circle cx="20" cy="19" r="1.7" fill="#1b2a47"/><circle cx="28" cy="19" r="1.7" fill="#1b2a47"/><path d="M21 23q3 2.500 6 0" stroke="#a8323f" stroke-width="1.400" fill="none" stroke-linecap="round"/><path d="M19 27l5 5 5-5Z" fill="#fff"/><circle cx="24" cy="37" r="1.600" fill="#fff"/>`,
+  car: `<g stroke="#1b2a47" stroke-width="1.600" stroke-linejoin="round"><path d="M3 34V26q0-3 3-3h5l6-10h14l8 10h3q4 0 4 4v7Z" fill="#d42f45"/><path d="M15 23l4-7h5v7ZM27 23v-7h3l5 7Z" fill="#bfe1ff"/><circle cx="13" cy="35" r="6.500" fill="#2f3d5e"/><circle cx="35" cy="35" r="6.500" fill="#2f3d5e"/></g>
+    <circle cx="13" cy="35" r="2.400" fill="#f5b932"/><circle cx="35" cy="35" r="2.400" fill="#f5b932"/><rect x="41" y="26" width="4" height="4" rx="1" fill="#ffd23f"/>`,
+  robot: `<path d="M24 11V5" stroke="#7f8aa3" stroke-width="2.400"/><circle cx="24" cy="4.500" r="3" fill="#d42f45"/>
+    <g stroke="#1b2a47" stroke-width="1.600" stroke-linejoin="round"><rect x="6" y="29" width="7" height="11" rx="3.500" fill="#c9d4e6"/><rect x="35" y="29" width="7" height="11" rx="3.500" fill="#c9d4e6"/><rect x="16" y="40" width="6" height="6" rx="1" fill="#7f8aa3"/><rect x="26" y="40" width="6" height="6" rx="1" fill="#7f8aa3"/><rect x="12" y="10" width="24" height="17" rx="5" fill="#c9d4e6"/><rect x="13" y="28" width="22" height="14" rx="3" fill="#2f66c9"/>
+    <circle cx="18.500" cy="17" r="3.400" fill="#fff"/><circle cx="29.500" cy="17" r="3.400" fill="#fff"/></g>
+    <circle cx="18.500" cy="17" r="1.500" fill="#1b2a47"/><circle cx="29.500" cy="17" r="1.500" fill="#1b2a47"/><path d="M19 23h10" stroke="#1b2a47" stroke-width="1.800" stroke-linecap="round"/><circle cx="20" cy="35" r="2.600" fill="#ffd23f"/><circle cx="28" cy="35" r="2.600" fill="#37c98a"/>`,
+  rocket: `<path d="M17 36q1 9 7 11 6-2 7-11Z" fill="#f28c28"/><path d="M20 36q1 6 4 7 3-1 4-7Z" fill="#ffd23f"/>
+    <g stroke="#1b2a47" stroke-width="1.600" stroke-linejoin="round"><path d="M16 23L7 33v8l11-6ZM32 23l9 10v8l-11-6Z" fill="#d42f45"/><path d="M24 2c9 7 11 19 7 35H17C13 21 15 9 24 2Z" fill="#eef3fc"/><path d="M17.500 11h13Q28 5 24 2q-4 3-6.500 9Z" fill="#d42f45"/><circle cx="24" cy="21" r="5" fill="#6fb4ff"/></g>`,
+  dino: `<path d="M15 25l-4-6 8 1ZM20 19v-7l6 6Z" fill="#f5b932" stroke="#a86f00" stroke-width="1.400" stroke-linejoin="round"/>
+    <path d="M3 37q9 0 12-9 3-9 12-10v-7q0-7 8-7h5q6 0 6 5.500T40 15h-4v10q0 7-5 10l1 11h-6l-2-8h-4l-2 8h-6l1-11q-6 1-11 2Z" fill="#37a86f" stroke="#0d4a30" stroke-width="1.700" stroke-linejoin="round"/>
+    <circle cx="35" cy="9" r="1.900" fill="#10182e"/><path d="M39 12h6" stroke="#0d4a30" stroke-width="1.400" stroke-linecap="round"/><circle cx="21" cy="29" r="1.600" fill="#8fe0ba"/><circle cx="26" cy="24" r="1.600" fill="#8fe0ba"/>`,
+  penguin: `<g stroke="#10182e" stroke-width="1.600" stroke-linejoin="round"><path d="M13 21q-11 8-8 18l10-8ZM35 21q11 8 8 18l-10-8Z" fill="#2f3d5e"/><ellipse cx="24" cy="25" rx="14" ry="20" fill="#2f3d5e"/><ellipse cx="24" cy="30" rx="9.500" ry="13" fill="#fff"/><path d="M19 43h-7q2-6 9-3ZM29 43h7q-2-6-9-3Z" fill="#f28c28"/></g>
+    <circle cx="19.500" cy="15" r="3.200" fill="#fff"/><circle cx="28.500" cy="15" r="3.200" fill="#fff"/><circle cx="20" cy="15.500" r="1.600" fill="#10182e"/><circle cx="28" cy="15.500" r="1.600" fill="#10182e"/><path d="M20 20h8l-4 5Z" fill="#f28c28"/>
+    <path d="M12 26q12 6 24 0v5q-12 6-24 0Z" fill="#d42f45"/><path d="M29 31l3 10 5-2-3-10Z" fill="#d42f45"/>`,
+  horse: `<path d="M4 37q20 14 40 0" stroke="#d42f45" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g stroke="#6e3f16" stroke-width="1.600" stroke-linejoin="round"><path d="M11 42l4-13h6l-4 14ZM31 43l-4-14h6l4 13Z" fill="#b9732f"/><path d="M11 23q0-4 6-4h11l3-12q2-4 7-2l8 7q1 5-4 5l-6-2-3 13q-1 5-6 5H17q-6 0-6-10Z" fill="#d9954a"/><path d="M33 6l1-5 5 5Z" fill="#d9954a"/></g>
+    <path d="M31 7q-7 4-6 13l5-3q-1-6 4-9ZM12 22q-9 1-8 12 4-1 8-6Z" fill="#6e3f16"/><circle cx="39" cy="10" r="1.700" fill="#1b2a47"/><path d="M18 19h10v8q-5 3-10 0Z" fill="#2f66c9"/>`,
+  blocks: `<g stroke="#1b2a47" stroke-width="1.600" stroke-linejoin="round"><rect x="4" y="25" width="19" height="19" rx="3" fill="#d42f45"/><rect x="25" y="25" width="19" height="19" rx="3" fill="#2f66c9"/><rect x="14.500" y="5" width="19" height="19" rx="3" fill="#ffd23f"/></g>
+    <g font-size="14" font-weight="800" text-anchor="middle"><text x="13.500" y="39.500" fill="#fff">1</text><text x="34.500" y="39.500" fill="#fff">2</text><text x="24" y="19.500" fill="#1b2a47">3</text></g>`,
+  crayons: `<g stroke="#1b2a47" stroke-width="1.400" stroke-linejoin="round"><path d="M7 16h11v29H7ZM30 16h11v29H30Z" fill="#fff"/><path d="M18.500 12h11v33h-11Z" fill="#fff"/>
+    <path d="M7 19h11v23H7Z" fill="#d42f45"/><path d="M18.500 15h11v27h-11Z" fill="#23915f"/><path d="M30 19h11v23H30Z" fill="#2f66c9"/><path d="M7 16l5.500-12 5.500 12Z" fill="#d42f45"/><path d="M18.500 12L24 1l5.500 11Z" fill="#23915f"/><path d="M30 16l5.500-12L41 16Z" fill="#2f66c9"/></g>
+    <rect x="3" y="28" width="42" height="9" rx="3" fill="#f5b932" stroke="#7a5200" stroke-width="1.500"/><circle cx="24" cy="32.500" r="2.500" fill="#fff"/>`,
+  guitar: `<path d="M26 22L40 8" stroke="#6e3f16" stroke-width="5.500"/><path d="M36 6l6-5 5 5-5 6Z" fill="#6e3f16"/>
+    <path d="M22 16c6-1 11 4 10 10-3 2-3 4-2 6 0 8-8 15-16 13S1 35 5 29c2-3 8-3 10-5s1-7 7-8Z" fill="#d9954a" stroke="#6e3f16" stroke-width="1.800" stroke-linejoin="round"/>
+    <circle cx="19" cy="30" r="5" fill="#3a1d0a" stroke="#fdf6e6" stroke-width="1.400"/><path d="M11 38L40 8" stroke="#fdf6e6" stroke-width="1.100"/><path d="M8 35l7 7" stroke="#3a1d0a" stroke-width="3.400" stroke-linecap="round"/>`,
+  scooter: `<path d="M10 37h25M36 37L31 9M24 8h13" fill="none" stroke="#2f66c9" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 34h17" stroke="#d42f45" stroke-width="5" stroke-linecap="round"/><g stroke="#1b2a47" stroke-width="1.600"><circle cx="9" cy="39" r="6.500" fill="#2f3d5e"/><circle cx="39" cy="39" r="6.500" fill="#2f3d5e"/></g>
+    <circle cx="9" cy="39" r="2.400" fill="#f5b932"/><circle cx="39" cy="39" r="2.400" fill="#f5b932"/><path d="M22 8h4M36 8h4" stroke="#10182e" stroke-width="5" stroke-linecap="round"/>`,
+  boat: `<path d="M24 3v32" stroke="#6e3f16" stroke-width="2.600"/><g stroke="#1b2a47" stroke-width="1.600" stroke-linejoin="round"><path d="M21 8L6 31h15Z" fill="#fff"/><path d="M27 12l14 19H27Z" fill="#ffd23f"/><path d="M3 34h42l-7 10H11Z" fill="#d42f45"/></g>
+    <path d="M24 3l11 3.500L24 10Z" fill="#23915f"/><path d="M4 46q5-3 10 0t10 0 10 0 10 0" stroke="#2f9be0" stroke-width="2.200" fill="none" stroke-linecap="round"/>`,
+  globe: `<circle cx="24" cy="20" r="18" fill="#cfeaff" stroke="#3f6da6" stroke-width="1.800"/>
+    <path d="M24 8l-7 10h3.500L14 27h20l-6.500-9H31Z" fill="#23915f" stroke="#0d4a30" stroke-width="1.200" stroke-linejoin="round"/><path d="M22 27h4v5h-4Z" fill="#6e3f16"/><path d="M10 31q14 6 28 0l-2 5H12Z" fill="#fff"/>
+    <g fill="#fff" stroke="#9cc4ee" stroke-width=".8"><circle cx="13" cy="14" r="2"/><circle cx="34" cy="12" r="2"/><circle cx="35" cy="23" r="1.600"/><circle cx="11" cy="23" r="1.500"/><circle cx="31" cy="6" r="1.400"/></g>
+    <path d="M12 35h24l3 11H9Z" fill="#d42f45" stroke="#8e1226" stroke-width="1.600" stroke-linejoin="round"/><path d="M12 41h24" stroke="#f5b932" stroke-width="2.600"/>`,
+  candy: `<g fill="none"><path d="M15 43V15a10 10 0 0120 0v6" stroke="#8e1226" stroke-width="12" stroke-linecap="round"/><path d="M15 43V15a10 10 0 0120 0v6" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M15 43V15a10 10 0 0120 0v6" stroke="#d42f45" stroke-width="9" stroke-dasharray="5 6"/></g>
+    <path d="M15 30l-11-5v11Zm0 0l11-5v11Z" fill="#23915f" stroke="#0d4a30" stroke-width="1.400" stroke-linejoin="round"/><circle cx="15" cy="30" r="3.200" fill="#0d4a30"/>`,
+  mandarin: `<circle cx="23" cy="28" r="17.500" fill="#f8952a" stroke="#a85400" stroke-width="1.800"/>
+    <path d="M23 12q-1-6 3-9" stroke="#6e3f16" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M25 9q10-8 18 1-9 8-18-1Z" fill="#23915f" stroke="#0d4a30" stroke-width="1.500" stroke-linejoin="round"/><path d="M27 9.500h11" stroke="#8fe0ba" stroke-width="1.200"/>
+    <path d="M11 26q1-8 9-10" stroke="#ffd093" stroke-width="3.200" fill="none" stroke-linecap="round"/><g fill="#c96a10"><circle cx="30" cy="32" r="1.100"/><circle cx="24" cy="38" r="1.100"/><circle cx="34" cy="25" r="1.100"/><circle cx="17" cy="35" r="1.100"/><circle cx="29" cy="40" r="1.100"/></g>`,
+  mittens: `<g stroke-width="1.600" stroke-linejoin="round"><path d="M11 37v-7l-6-7c-3-5 3-9 6-5V16q0-10 6.500-10t6.500 10v21Z" fill="#d42f45" stroke="#8e1226"/><path d="M37 37v-7l6-7c3-5-3-9-6-5V16q0-10-6.500-10T24 16v21Z" fill="#23915f" stroke="#0d4a30"/><rect x="10" y="35" width="13" height="10" rx="3" fill="#fff" stroke="#8e1226"/><rect x="25" y="35" width="13" height="10" rx="3" fill="#fff" stroke="#0d4a30"/></g>
+    <g stroke="#fff" stroke-width="1.800" stroke-linecap="round"><path d="M17 17v10M12.500 19.500l9 5M21.500 19.500l-9 5M31 17v10M26.500 19.500l9 5M35.500 19.500l-9 5"/></g>`
 };
 const ITEMS = [
-  ['teddy', 'Teddybär', 'ein Teddybär'], ['train', 'Eisenbahn', 'eine Eisenbahn'], ['sled', 'Schlitten', 'ein Schlitten'], ['skates', 'Schlittschuh', 'ein Schlittschuh'],
+  ['teddy', 'Teddybär', 'ein Teddybär'], ['train', 'Eisenbahn', 'eine Eisenbahn'], ['sled', 'Schlitten', 'ein Schlitten'], ['skates', 'Schlitt\u00adschuh', 'ein Schlittschuh'],
   ['cookie', 'Plätzchen', 'ein Plätzchen'], ['bell', 'Glöckchen', 'ein Glöckchen'], ['trumpet', 'Trompete', 'eine Trompete'], ['ball', 'Fußball', 'ein Fußball'],
   ['puzzle', 'Puzzle', 'ein Puzzle'], ['books', 'Bücher', 'Bücher'], ['paint', 'Malkasten', 'ein Malkasten'], ['kite', 'Drachen', 'ein Drachen'],
-  ['socks', 'Wollsocken', 'Wollsocken'], ['lolly', 'Lutscher', 'ein Lutscher'], ['drum', 'Trommel', 'eine Trommel'], ['star', 'Goldstern', 'ein Goldstern']
+  ['socks', 'Woll\u00adsocken', 'Wollsocken'], ['lolly', 'Lutscher', 'ein Lutscher'], ['drum', 'Trommel', 'eine Trommel'], ['star', 'Goldstern', 'ein Goldstern'],
+  ['doll', 'Puppe', 'eine Puppe'], ['car', 'Auto', 'ein Auto'], ['robot', 'Roboter', 'ein Roboter'], ['rocket', 'Rakete', 'eine Rakete'],
+  ['dino', 'Dino\u00adsaurier', 'ein Dinosaurier'], ['penguin', 'Pinguin', 'ein Pinguin'], ['horse', 'Schaukel\u00adpferd', 'ein Schaukelpferd'], ['blocks', 'Bau\u00adklötze', 'Bauklötze'],
+  ['crayons', 'Bunt\u00adstifte', 'Buntstifte'], ['guitar', 'Gitarre', 'eine Gitarre'], ['scooter', 'Roller', 'ein Roller'], ['boat', 'Segel\u00adboot', 'ein Segelboot'],
+  ['globe', 'Schnee\u00adkugel', 'eine Schneekugel'], ['candy', 'Zucker\u00adstange', 'eine Zuckerstange'], ['mandarin', 'Manda\u00adrine', 'eine Mandarine'], ['mittens', 'Fäust\u00adlinge', 'Fäustlinge']
 ].map(([id, name, phrase]) => [id, `<svg viewBox="0 0 48 48" aria-hidden="true">${TOYS[id]}</svg>`, name, phrase]);
 const WRAPS = [['#c8273e', '#f5b932'], ['#1d7a53', '#e2384f'], ['#2f66c9', '#e4ecf8'], ['#8440ad', '#f5b932'], ['#e2a31c', '#c8273e']];
+const STERNE = 3; /* So viele richtig gelöste Aufgaben (= Sterne) ergeben ein Geschenk */
+const starSVG = full => `<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.4 7 .8-5.200 4.700 1.500 6.900L12 17.300l-6.200 3.500 1.500-6.900-5.200-4.700 7-.8Z" fill="${full ? '#ffd23f' : 'none'}" stroke="${full ? '#b77900' : '#8d9ec4'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const starRow = n => Array.from({ length: STERNE }, (_, i) => starSVG(i < n)).join('');
+const resultSVG = gold => `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="1" width="6" height="5" rx="1" fill="#c9a24b"/><circle cx="12" cy="14" r="9.500" fill="${gold ? '#ffcb2e' : '#c9d4e6'}" stroke="${gold ? '#a86f00' : '#6d7d9e'}" stroke-width="1.600"/><circle cx="8.500" cy="11" r="2.600" fill="#fff" opacity=".8"/></svg>`;
 function giftSVG(i) {
   const [c, r] = WRAPS[i % WRAPS.length];
   return `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="18" width="28" height="20" rx="2.5" fill="${c}"/><rect x="3" y="12" width="34" height="8" rx="2.5" fill="${c}" stroke="#00000040"/><rect x="17" y="12" width="6" height="26" fill="${r}"/><path d="M20 12C17 2 7 3 10 9q2 3 10 3Zm0 0c3-10 13-9 10-3q-2 3-10 3Z" fill="${r}"/></svg>`;
@@ -613,8 +724,9 @@ function txt(parent, x, y, content, attrs) {
 }
 
 /* ---------- Geschenkesack: zu = eingepackt, auf = ausgepackte Überraschungen ---------- */
-let sack = { zu: 0, auf: {} };
+let sack = { zu: 0, auf: {}, teil: 0 }; /* teil = Sterne für das nächste Geschenk */
 try { const d = JSON.parse(store.get('kz-sack')); if (d && typeof d.zu === 'number' && d.auf) sack = d; } catch (e) { /* neu anfangen */ }
+sack.teil = Number(sack.teil) > 0 ? Math.floor(sack.teil) % STERNE : 0; /* ältere Sammlungen haben noch keine Sterne */
 const saveSack = () => store.set('kz-sack', JSON.stringify(sack));
 const total = () => sack.zu + Object.values(sack.auf).reduce((a, b) => a + b, 0);
 function unwrap() {
@@ -626,6 +738,7 @@ function unwrap() {
   return item;
 }
 const gifts = n => `${n} ${n === 1 ? 'Geschenk' : 'Geschenke'}`;
+const starsLeft = () => `${STERNE - sack.teil} ${STERNE - sack.teil === 1 ? 'Stern' : 'Sterne'}`;
 
 /* ---------- Töne (selbst erzeugt, keine Dateien) ---------- */
 let audio = null;
@@ -731,7 +844,7 @@ function geometry() {
   const R = flat ? 20 : Math.round(clamp(W / 28, 22, 31));
   const P = R + 10, LY = flat ? 54 : 70, T = S.task;
   const x = v => P + (v - T.v0) / (T.v1 - T.v0) * (W - 2 * P);
-  return { W, R, P, LY, x, cy0: LY + R + (flat ? 54 : 70), gap: 2 * R + 12 };
+  return { W, R, P, LY, x, cy0: LY + R + (flat ? 54 : S.mode === 'nb' && W < 560 ? 42 : 70), gap: 2 * R + 12 };
 }
 
 function solution() { return S.mode === 'elf' ? S.task.baubles[S.task.wrong].value : S.task.target; }
@@ -749,8 +862,8 @@ function render() {
   const T = S.task;
   if (!T || $('#game').hidden) return;
   const svg = $('#line'), G = geometry(), { W, R, P, LY, x, cy0, gap } = G;
-  const level = S.level, step = LEVELS[level].step;
-  const H = cy0 + gap + R + 8;
+  const level = S.level, step = S.mode === 'nb' ? NB_STEP[level] : LEVELS[level].step;
+  const H = S.mode === 'nb' ? cy0 + R + 18 : cy0 + gap + R + 8;
   const focused = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.idx : null;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.setAttribute('height', H);
@@ -770,6 +883,8 @@ function render() {
     const { h, w } = tickStyle(v);
     el('line', { class: 'tick', x1: x(v), y1: LY - h, x2: x(v), y2: LY + h, stroke: '#1b2a47', 'stroke-width': w, 'stroke-linecap': 'round' }, svg);
   }
+
+  if (S.mode === 'nb') return drawNeighbors(svg, G);
 
   /* Welche Kugeln hängen wo? */
   const items = [];
@@ -795,6 +910,11 @@ function render() {
   if (S.mode === 'elf') {
     const order = items.filter(i => !i.ghost).sort((a, b) => T.baubles[a.idx].value - T.baubles[b.idx].value);
     order.forEach((it, n) => { it.tier = n % 2; });
+    /* der gestrichelte Umriss bekommt die Höhe, auf der er am wenigsten verdeckt */
+    items.filter(i => i.ghost).forEach(ghost => {
+      const room = t => Math.min(Infinity, ...order.filter(o => o.tier === t).map(o => Math.abs(o.pos - ghost.pos)));
+      ghost.tier = room(0) >= room(1) ? 0 : 1;
+    });
   }
 
   /* Fäden (liegen hinter den Zahlen) */
@@ -875,6 +995,261 @@ function render() {
   renderOverview(G);
 }
 
+/* ---------- Nachbarn: den Nachbarn davor und danach finden und eintragen ---------- */
+const NB_STEP = { h: 10, z: 1, e: 1 }; /* Abstand der Striche im gezeigten Ausschnitt */
+const NB_TIP = {
+  h: 'Nachbarhunderter sind die Hunderterzahlen <b>direkt davor und danach</b>. Sie enden auf 00.',
+  z: 'Nachbarzehner sind die Zehnerzahlen <b>direkt davor und danach</b>. Sie enden auf 0.',
+  e: 'Nachbareiner: davor ist es <b>eins weniger</b>, danach <b>eins mehr</b>.'
+};
+const NB_SHORT = { h: 'Nachbarhunderter enden auf 00.', z: 'Nachbarzehner enden auf 0.', e: 'Links eins weniger, rechts eins mehr.' };
+const NB_SHORT_HANG = { h: 'Such den Hunderter direkt davor und direkt danach.', z: 'Such den Zehner direkt davor und direkt danach.', e: 'Links eins weniger, rechts eins mehr.' };
+const nbName = level => 'Nachbar' + LEVELS[level].name.toLowerCase();
+
+/* Glatte Zahlen wie 470 bei den Nachbarzehnern kommen nicht vor: Das wird unterschiedlich gelehrt. */
+function nbPick(level) {
+  for (let i = 0; i < 400; i++) {
+    let t = Math.random() < 0.85 ? rnd(101, 998) : rnd(2, 99);
+    if (level === 'e' && Math.random() < 0.3) t = rnd(1, 98) * 10 + pick([0, 9]); /* über den Zehner */
+    if (level === 'h' && t % 100 === 0) continue;
+    if (level === 'z' && t % 10 === 0) continue;
+    if (S.used.has(t) || t === S.last) continue;
+    return t;
+  }
+  S.used.clear();
+  return nbPick(level);
+}
+function nbTask() {
+  const level = S.level, target = nbPick(level), u = LEVELS[level].step, m = 2 * NB_STEP[level];
+  const lo = level === 'e' ? target - 1 : Math.floor(target / u) * u;
+  const hi = level === 'e' ? target + 1 : lo + u;
+  S.used.add(target); S.last = target;
+  /* im Wechsel: erst Kugeln aussuchen und aufhängen, dann selbst eintragen */
+  const task = { target, lo, hi, v0: Math.max(0, lo - m), v1: Math.min(1000, hi + m), variant: S.results.length % 2 === 0 ? 'hang' : 'type' };
+  if (task.variant === 'hang') task.pool = nbPool(task, level);
+  return task;
+}
+/* Acht Kugeln: die zwei richtigen und sechs, die man leicht verwechselt */
+function nbPool({ target: t, lo, hi }, level) {
+  const u = LEVELS[level].step, ten = Math.floor(t / 10) * 10, hun = Math.floor(t / 100) * 100;
+  const similar = {
+    h: [ten, ten + 10, t - 100, t + 100, t - 1, t + 1, hi + 200, lo - 200],
+    z: [t - 1, t + 1, t - 10, t + 10, hun, hun + 100, lo - 100, hi + 100],
+    e: [t - 2, t + 2, t - 10, t + 10, ten, ten + 10, t - 100, t + 100]
+  }[level];
+  const wrong = [];
+  const add = v => { if (wrong.length < 6 && v >= 0 && v <= 1000 && ![t, lo, hi].includes(v) && !wrong.includes(v)) wrong.push(v); };
+  [lo - u, hi + u].forEach(add); /* die nächsten Verwechslungen sind immer dabei */
+  shuffle(similar).forEach(add);
+  for (let d = 2; wrong.length < 6; d++) { add(lo - d * u); add(hi + d * u); }
+  const colors = shuffle(['red', 'green', 'blue', 'plum', 'gold', 'red', 'green', 'blue']);
+  return shuffle([lo, hi, ...wrong]).map((v, i) => ({ v, color: colors[i] }));
+}
+function drawPool() {
+  const box = $('#pool');
+  box.textContent = '';
+  if (S.mode !== 'nb' || S.task.variant !== 'hang') return;
+  S.task.pool.forEach((b, k) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.dataset.k = k;
+    btn.setAttribute('aria-label', `Kugel ${b.v}`);
+    bauble(el('svg', { viewBox: '0 0 64 70', 'aria-hidden': 'true' }, btn), 32, 39, 29, b.v, b.color);
+    btn.addEventListener('pointerdown', e => poolDown(e, k));
+    btn.addEventListener('click', () => { if (!justDragged) nbHang(k, S.nb.active); });
+    box.appendChild(btn);
+  });
+}
+
+/* ---------- Kugeln ziehen (Maus, Finger, Stift) ---------- */
+let drag = null, justDragged = false;
+function poolDown(e, k) {
+  if (S.done || e.button > 0) return;
+  e.preventDefault();
+  drag = { k, id: e.pointerId, x: e.clientX, y: e.clientY, ghost: null, from: e.currentTarget, active: S.nb.active };
+  try { drag.from.setPointerCapture(e.pointerId); } catch (err) { /* nicht schlimm */ }
+}
+/* Ablegen ist großzügig: irgendwo beim Strahl, die nähere freie Seite zählt */
+function dropSlot(x, y) {
+  const area = $('.stage').getBoundingClientRect();
+  if (x < area.left - 20 || x > area.right + 20 || y < area.top - 30 || y > area.bottom + 40) return null;
+  let best = null, dist = Infinity;
+  document.querySelectorAll('#line [data-side]').forEach(g => {
+    const r = g.querySelector('circle.ball').getBoundingClientRect(), d = Math.abs(x - (r.left + r.width / 2));
+    if (d < dist) { dist = d; best = Number(g.dataset.side); }
+  });
+  return best;
+}
+function dragMove(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (!drag.ghost) {
+    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return; /* noch ein Antippen */
+    drag.ghost = document.createElement('div');
+    drag.ghost.className = 'dragball';
+    drag.ghost.appendChild(drag.from.querySelector('svg').cloneNode(true));
+    document.body.appendChild(drag.ghost);
+    drag.from.classList.add('away');
+  }
+  drag.ghost.style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
+  const i = dropSlot(e.clientX, e.clientY);
+  if (i !== null && i !== S.nb.active) { S.nb.active = i; render(); }
+}
+function dragEnd(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag;
+  drag = null;
+  if (!d.ghost) return; /* nur angetippt: das erledigt der Klick */
+  d.ghost.remove();
+  d.from.classList.remove('away');
+  justDragged = true;
+  setTimeout(() => { justDragged = false; }, 60);
+  const i = e.type === 'pointerup' ? dropSlot(e.clientX, e.clientY) : null;
+  if (S.screen !== 'game') return;
+  if (i !== null) nbHang(d.k, i);
+  else if (S.nb.active !== d.active) { S.nb.active = d.active; render(); } /* abgebrochen: Markierung wie vorher */
+}
+addEventListener('pointermove', dragMove);
+addEventListener('pointerup', dragEnd);
+addEventListener('pointercancel', dragEnd);
+
+function nbHang(k, i) {
+  const N = S.nb;
+  if (S.done || S.mode !== 'nb' || S.task.variant !== 'hang' || N.state[i] === 'ok') return;
+  const other = 1 - i;
+  if (N.pick[other] === k) {
+    if (N.state[other] === 'ok') return;
+    N.pick[other] = null; N.vals[other] = ''; N.state[other] = 'open';
+  }
+  N.pick[i] = k; N.vals[i] = String(S.task.pool[k].v); N.state[i] = 'open';
+  N.active = nbFilled(other) ? i : other;
+  tone(880, 0, 0.12, 'sine', 0.07);
+  play('swing', i); updateButtons(); render();
+}
+function nbTake(i) {
+  const N = S.nb;
+  if (S.done || N.state[i] === 'ok' || N.vals[i] === '') return;
+  N.pick[i] = null; N.vals[i] = ''; N.state[i] = 'open'; N.active = i;
+  sndTick(); updateButtons(); render();
+}
+function nbTapSlot(i) {
+  if (S.task.variant === 'hang' && S.nb.vals[i] !== '') nbTake(i);
+  else nbSelect(i);
+}
+
+function drawNeighbors(svg, G) {
+  const T = S.task, N = S.nb, { W, R, LY, x, cy0 } = G, r = R + 4, flat = LY < 60;
+  const items = [T.lo, T.hi].map((v, i) => {
+    const px = x(v), state = N.state[i], value = N.vals[i], hang = T.variant === 'hang';
+    const string = el('line', { x1: px, y1: LY, x2: px, y2: cy0 - r - 3, stroke: '#b07c14', 'stroke-width': 2.4 }, svg);
+    el('circle', { cx: px, cy: LY, r: 5.5, fill: '#f5b932', stroke: '#7a4a1f', 'stroke-width': 2 }, svg);
+    let g;
+    if (state === 'ok' || state === 'shown' || (hang && value !== '')) {
+      g = bauble(svg, px, cy0, r, value, hang ? T.pool[N.pick[i]].color : state === 'ok' ? 'green' : 'blue');
+    } else {
+      /* leere Kugel zum Eintragen */
+      const active = N.active === i, wrong = state === 'wrong';
+      g = el('g', {}, svg);
+      el('rect', { x: px - r * 0.24, y: cy0 - r - r * 0.24, width: r * 0.48, height: r * 0.34, rx: 2, fill: '#c9930f' }, g);
+      el('circle', { class: 'ball', cx: px, cy: cy0, r, fill: active ? '#fff8e3' : '#fff',
+        stroke: wrong ? '#c8273e' : active ? '#f5b932' : '#8b9bb8', 'stroke-width': active ? 5 : 3,
+        'stroke-dasharray': active || wrong ? 'none' : '6 5' }, g);
+      const size = value.length > 3 ? r * 0.7 : r * 0.86;
+      txt(g, px, cy0 + size * 0.36, value || '?', { class: 'nbvalue', 'font-size': size, 'font-weight': 800,
+        fill: wrong ? '#c8273e' : value ? '#1b2a47' : '#8b9bb8' });
+    }
+    if (state === 'ok') {
+      const bx = px + r * 0.78, by = cy0 - r * 0.7;
+      el('circle', { cx: bx, cy: by, r: 11, fill: '#1d7a53', stroke: '#fff', 'stroke-width': 2.5 }, g);
+      txt(g, bx, by + 5.5, '✓', { 'font-size': 15, 'font-weight': 800, fill: '#fff' });
+    }
+    if (!S.done && state !== 'ok') {
+      g.setAttribute('class', 'pickable');
+      g.dataset.side = i;
+      g.setAttribute('tabindex', '0');
+      g.setAttribute('role', 'button');
+      g.setAttribute('aria-label', `${i ? 'Rechter' : 'Linker'} Nachbar: ${value || 'noch leer'}${hang && value ? ', antippen zum Abnehmen' : ''}`);
+      el('circle', { cx: px, cy: cy0, r: r + 9, fill: 'transparent' }, g);
+      g.addEventListener('click', () => nbTapSlot(i));
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nbTapSlot(i); } });
+    }
+    return { pos: v, idx: i, y: cy0, r, node: g, string };
+  });
+
+  /* Schild mit der Zahl, um deren Nachbarn es geht */
+  const tx = x(T.target), sw = flat ? 62 : 78, sh = flat ? 26 : 34, size = flat ? 19 : 24;
+  const cx = clamp(tx, sw / 2 + 3, W - sw / 2 - 3), top = LY - (flat ? 26 : 30) - sh;
+  const sign = el('g', { class: 'nbsign' }, svg);
+  el('line', { x1: tx, y1: top + sh, x2: tx, y2: LY, stroke: '#c8273e', 'stroke-width': 3 }, sign);
+  el('path', { d: `M${tx - 7} ${top + sh - 1}L${tx} ${top + sh + 10}L${tx + 7} ${top + sh - 1}Z`, fill: '#c8273e' }, sign);
+  el('rect', { x: cx - sw / 2, y: top, width: sw, height: sh, rx: 10, fill: '#c8273e', stroke: '#f5b932', 'stroke-width': 3 }, sign);
+  txt(sign, cx, top + sh / 2 + size * 0.36, T.target, { 'font-size': size, 'font-weight': 800, fill: '#fff' });
+  el('circle', { cx: tx, cy: LY, r: 6.5, fill: '#c8273e', stroke: '#fff', 'stroke-width': 2.5 }, sign);
+
+  document.querySelectorAll('#pool button').forEach((btn, k) => {
+    const used = N.pick.includes(k);
+    btn.classList.toggle('used', used);
+    btn.disabled = used || S.done;
+  });
+  animateItems(items, G);
+  renderOverview(G);
+}
+
+/* Ist diese Kugel ausgefüllt? Eine falsche zählt erst wieder, wenn neu getippt wurde. */
+const nbFilled = i => S.nb.state[i] === 'ok' || (S.nb.state[i] === 'open' && S.nb.vals[i] !== '');
+function nbSelect(i) {
+  if (S.done || S.mode !== 'nb' || S.nb.state[i] === 'ok') return;
+  S.nb.active = i; sndTick(); updateButtons(); render();
+}
+function nbEdit(change) {
+  if (S.done || S.task.variant !== 'type') return;
+  const N = S.nb, i = N.active;
+  if (N.state[i] === 'wrong') { N.state[i] = 'open'; N.vals[i] = ''; }
+  if (N.state[i] !== 'open') return;
+  N.vals[i] = change(N.vals[i]).slice(0, 4);
+  sndTick(); updateButtons(); render();
+}
+/* ✓ springt zuerst zur zweiten Kugel und prüft, wenn beide ausgefüllt sind */
+function nbConfirm() {
+  if (S.done || S.mode !== 'nb') return;
+  if (S.task.variant === 'hang') { if (nbFilled(0) && nbFilled(1)) nbCheck(); return; }
+  if (!nbFilled(S.nb.active)) return;
+  const other = 1 - S.nb.active;
+  if (!nbFilled(other)) return nbSelect(other);
+  nbCheck();
+}
+function nbCheck() {
+  const T = S.task, N = S.nb, want = [T.lo, T.hi], given = N.vals.map(Number);
+  const wrong = [0, 1].filter(i => given[i] !== want[i]);
+  const between = `<b>${T.target}</b> liegt zwischen <b>${T.lo}</b> und <b>${T.hi}</b>.`;
+  if (!wrong.length) {
+    const result = S.tries === 0 ? 'gold' : 'silver';
+    N.state = ['ok', 'ok']; S.revealed = true;
+    finishTask(result);
+    say(`<b>${pick(F().praise)}</b> ${between}${plusGift()}`, 'good');
+    sndGood(); play('cheer', [0, 1]); render(); reward(0);
+    return;
+  }
+  S.tries++;
+  sndTry(); react('oh');
+  N.state = [0, 1].map(i => wrong.includes(i) ? 'wrong' : 'ok');
+  if (S.tries < 2) {
+    N.active = wrong[0];
+    if (T.variant === 'hang') wrong.forEach(i => { N.pick[i] = null; N.vals[i] = ''; }); /* falsche Kugeln wandern zurück */
+    const which = given[0] === T.hi && given[1] === T.lo ? 'Vertauscht! Links steht die <b>kleinere</b> Zahl.'
+      : wrong.length === 2 ? 'Beide Nachbarn stimmen noch nicht.' : `Der <b>${wrong[0] ? 'rechte' : 'linke'}</b> Nachbar stimmt noch nicht.`;
+    say(`${F().comfort} ${which} ${(T.variant === 'hang' ? NB_SHORT_HANG : NB_SHORT)[S.level]}`, 'try');
+    play('shake', wrong); updateButtons(); render();
+  } else {
+    N.state = N.state.map(st => st === 'ok' ? 'ok' : 'shown');
+    N.vals = want.map(String);
+    if (T.variant === 'hang') N.pick = want.map(v => T.pool.findIndex(b => b.v === v));
+    S.revealed = true;
+    say(`Schau: ${between}`, 'try');
+    finishTask('none');
+    play('swing', wrong); render();
+  }
+}
+
 /* ---------- Bewegungen ---------- */
 /* Jede Bewegung merkt sich ihren Start und läuft deshalb auch nach dem Neuzeichnen weiter */
 function motion(node, frames, duration, delay, at, origin) {
@@ -891,7 +1266,7 @@ function animateItems(items, G) {
   const fx = S.fx;
   if (!fx || S.mode === 'elf') return; /* beim Wichtel-Streich bleiben alle Kugeln ruhig */
   items.filter(it => !it.loose && it.node).sort((a, b) => a.pos - b.pos).forEach((it, order) => {
-    const px = G.x(it.pos), pivot = `${px}px ${G.LY}px`, mine = (it.idx || 0) === fx.idx;
+    const px = G.x(it.pos), pivot = `${px}px ${G.LY}px`, mine = [].concat(fx.idx).includes(it.idx || 0);
     if (it.ghost) { motion(it.node, [{ opacity: 0 }, { opacity: 1 }], 600, 0, fx.at, pivot); return; }
     if (fx.type === 'hang') {
       const len = it.y - G.LY, delay = order * 170;
@@ -916,7 +1291,7 @@ const play = (type, idx) => { S.fx = { type, idx: idx || 0, at: performance.now(
 
 /* Ort einer Kugel auf dem Bildschirm */
 function spot(idx) {
-  const n = $('#line').querySelector(S.mode === 'elf' ? `g[data-idx="${idx}"] circle.ball` : 'circle.ball');
+  const n = $('#line').querySelector(S.mode === 'elf' ? `g[data-idx="${idx}"] circle.ball` : S.mode === 'nb' ? '.nbsign rect' : 'circle.ball');
   const r = (n || $('#line')).getBoundingClientRect();
   return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
 }
@@ -935,23 +1310,35 @@ function burst(x, y, n) {
     ], { duration: 800 + Math.random() * 400, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'forwards' }).onfinish = () => s.remove();
   }
 }
-/* Das Geschenk fliegt von der Kugel in den Sack */
-function flyGift(from) {
+/* Jede richtige Aufgabe bringt einen Stern. Mit dem dritten fliegt ein Geschenk in den Sack. */
+function flyReward(from, full) {
   const chip = $('#sackChip');
-  const land = () => { updateChip(); chip.classList.remove('bump'); void chip.offsetWidth; chip.classList.add('bump'); tone(1568, 0, 0.18); };
+  const land = () => {
+    updateChip();
+    chip.classList.remove('bump'); void chip.offsetWidth; chip.classList.add('bump');
+    if (full) [784, 988, 1319, 1568].forEach((f, i) => tone(f, i * 0.1, 0.4));
+    else tone(1568, 0, 0.18);
+  };
   if (calm) return land();
-  const to = chip.getBoundingClientRect(), g = document.createElement('div');
+  if (full) $('#meter').innerHTML = starRow(STERNE);
+  const target = full ? $('#sackIcon') : $('#meter').children[Math.max(0, sack.teil - 1)];
+  const to = target.getBoundingClientRect(), g = document.createElement('div');
+  const x = to.left + to.width / 2, y = to.top + to.height / 2;
   g.className = 'fly';
-  g.innerHTML = giftSVG(sack.zu);
+  g.innerHTML = full ? giftSVG(sack.zu) : starSVG(true);
   document.body.appendChild(g);
   g.animate([
     { transform: `translate(${from.x}px,${from.y}px) scale(.3) rotate(0deg)` },
-    { transform: `translate(${from.x}px,${from.y - 75}px) scale(1.8) rotate(-12deg)`, offset: 0.35 },
-    { transform: `translate(${from.x}px,${from.y - 75}px) scale(1.65) rotate(12deg)`, offset: 0.55 },
-    { transform: `translate(${to.left + 24}px,${to.top + 24}px) scale(.7) rotate(360deg)` }
-  ], { duration: 1200, easing: 'ease-in-out', fill: 'forwards' }).onfinish = () => { g.remove(); land(); };
+    { transform: `translate(${from.x}px,${from.y - 75}px) scale(${full ? 2.2 : 1.3}) rotate(-12deg)`, offset: 0.35 },
+    { transform: `translate(${from.x}px,${from.y - 75}px) scale(${full ? 2 : 1.2}) rotate(12deg)`, offset: full ? 0.62 : 0.5 },
+    { transform: `translate(${x}px,${y}px) scale(${full ? .7 : .5}) rotate(360deg)` }
+  ], { duration: full ? 1500 : 950, easing: 'ease-in-out', fill: 'forwards' }).onfinish = () => { g.remove(); land(); };
 }
-const updateChip = () => { $('#sackNum').textContent = total(); };
+function updateChip() {
+  $('#meter').innerHTML = starRow(sack.teil);
+  $('#sackNum').textContent = total();
+  $('#sackChip').setAttribute('aria-label', `${gifts(total())} gesammelt, ${sack.teil} von ${STERNE} Sternen für das nächste`);
+}
 function react(kind, target) {
   const n = $(target || '#buddyBtn');
   n.classList.remove('yay', 'oh'); void n.getBoundingClientRect(); n.classList.add(kind);
@@ -969,17 +1356,18 @@ function peek(message) {
 function reward(idx) {
   const at = spot(idx);
   burst(at.x, at.y);
-  flyGift(at);
+  const full = S.newGift;
+  flyReward(at, full);
   react('yay');
-  const last = S.results.slice(-3);
-  if (last.length === 3 && last.every(r => r !== 'none') && S.results.length % 3 === 0) peek('Drei Geschenke in Folge!');
+  if (full) setTimeout(() => { if (S.screen === 'game' && S.done) peek('Ein Geschenk für dich!'); }, calm ? 0 : 1500);
 }
 
 /* Kleiner Überblick 0–1000 mit markiertem Ausschnitt */
 function renderOverview({ W, P }) {
   const svg = $('#overview'), T = S.task;
-  svg.style.display = S.level === 'h' ? 'none' : 'block';
-  if (S.level === 'h') return;
+  const hide = S.level === 'h' || S.mode === 'nb';
+  svg.style.display = hide ? 'none' : 'block';
+  if (hide) return;
   svg.setAttribute('viewBox', `0 0 ${W} 52`);
   svg.setAttribute('aria-label', `Ausschnitt aus dem Tausenderstrahl: von ${T.v0} bis ${T.v1}`);
   svg.textContent = '';
@@ -1024,19 +1412,23 @@ function explain(t) {
 function drawProgress() {
   $('#progress').innerHTML = Array.from({ length: ROUND }, (_, i) => {
     const r = S.results[i];
-    if (r === 'gold' || r === 'silver') return `<li class="${r}${i === S.results.length - 1 ? ' popin' : ''}">${giftSVG(r === 'gold' ? 0 : 2)}</li>`;
+    if (r === 'gold' || r === 'silver') return `<li class="${r}${i === S.results.length - 1 ? ' popin' : ''}">${resultSVG(r === 'gold')}</li>`;
     return `<li class="${r || (i === S.results.length ? 'now' : '')}"></li>`;
   }).join('');
 }
 function setControls() {
-  $('#keypad').hidden = !(S.mode === 'read' && !S.done);
+  const hang = S.mode === 'nb' && S.task.variant === 'hang';
+  $('#game').classList.toggle('pooltask', hang);
+  $('#keypad').hidden = !((S.mode === 'read' || (S.mode === 'nb' && !hang)) && !S.done);
+  $('#poolbar').hidden = !(hang && !S.done);
   $('#placebar').hidden = !(S.mode === 'place' && !S.done);
   $('#nextbar').hidden = !S.done;
   $('#hintBtn').hidden = S.done;
 }
 function updateButtons() {
-  $('#okKey').disabled = !S.typed;
+  $('#okKey').disabled = S.mode === 'nb' ? !nbFilled(S.nb.active) : !S.typed;
   $('#checkPlace').disabled = S.placed === null;
+  $('#nbCheckBtn').disabled = !(S.mode === 'nb' && nbFilled(0) && nbFilled(1));
 }
 
 function newRound() {
@@ -1051,11 +1443,12 @@ function newRound() {
 function nextTask() {
   if (S.results.length >= ROUND) return finish();
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); // sonst würde Enter den versteckten Knopf erneut drücken
+  S.nb = { vals: ['', ''], active: 0, state: ['open', 'open'], pick: [null, null] };
   Object.assign(S, { tries: 0, done: false, typed: '', placed: null, ghost: null, hint: false, revealed: false, dragging: false });
-  S.task = S.mode === 'elf' ? elfTask() : singleTask();
+  S.task = S.mode === 'elf' ? elfTask() : S.mode === 'nb' ? nbTask() : singleTask();
   play('hang');
   updateChip();
-  $('#whatLevel').textContent = `${LEVELS[S.level].name}: ${MODES[S.mode]}`;
+  $('#whatLevel').innerHTML = `${LEVELS[S.level].name}: <em class="nw">${MODES[S.mode]}</em>`; /* Umbruch nur nach dem Doppelpunkt */
   $('#whatCount').textContent = `Aufgabe ${S.results.length + 1} von ${ROUND}`;
   const first = S.results.length === 0;
   const hello = first ? 'Los geht’s! ' : S.results.length === 5 ? 'Halbzeit! ' : '';
@@ -1066,32 +1459,52 @@ function nextTask() {
   } else if (S.mode === 'place') {
     $('#question').innerHTML = `Wo gehört die <b>${S.task.target}</b> hin?`;
     say(`${hello}Zieh die Kugel an ihren Platz. Dann drücke <b>Prüfen</b>.${marks}`);
+  } else if (S.mode === 'nb' && S.task.variant === 'hang') {
+    $('#question').innerHTML = `Häng die ${nbName(S.level)} neben die <b>${S.task.target}</b>.`;
+    say(`${hello}Such die zwei richtigen Kugeln.${first ? ' Ziehen oder antippen.' : ''}${marks}`);
+  } else if (S.mode === 'nb') {
+    $('#question').innerHTML = `Welche ${nbName(S.level)} hat die <b>${S.task.target}</b>?`;
+    say(`${hello}Trage beide Nachbarn in die leeren Kugeln ein.${S.results.length < 2 ? ' Mit ✓ geht es zur zweiten Kugel.' : ''}${marks}`);
   } else {
     $('#question').textContent = 'Welche Kugel hängt falsch?';
     say(`${hello}${S.friend === 'wichtel' ? 'Oje, mein frecher Vetter war hier!' : 'Oje, ein frecher Wichtel war hier!'} Tippe die falsche Kugel an.${marks}`);
   }
+  $('#peek').hidden = true;
   if (S.results.length === 5) peek('Halbzeit!');
   $('#hintBtn').disabled = false;
-  drawProgress(); setControls(); updateButtons(); render();
+  drawPool(); drawProgress(); setControls(); updateButtons(); render();
+  if (S.mode === 'nb' && S.task.variant === 'hang') fitView(); else scrollTo(0, 0);
+}
+
+/* Auf sehr kleinen Handys so weit scrollen, dass Strahl und Kugelauswahl zugleich zu sehen sind */
+function fitView() {
+  const bottom = $('.controls').getBoundingClientRect().bottom + scrollY, top = $('.board').getBoundingClientRect().top + scrollY;
+  scrollTo(0, Math.max(0, Math.min(bottom - innerHeight, top - 6)));
 }
 
 function finishTask(result) {
   S.done = true;
   S.results.push(result);
-  if (result !== 'none') { sack.zu++; S.roundGifts++; saveSack(); }
+  S.newGift = false;
+  if (result !== 'none') {
+    if (++sack.teil >= STERNE) { sack.teil = 0; sack.zu++; S.roundGifts++; S.newGift = true; }
+    saveSack();
+  }
   drawProgress(); setControls();
   $('#nextBtn').textContent = S.results.length >= ROUND ? 'Zum Christbaum' : 'Weiter';
   $('#nextBtn').focus({ preventScroll: true });
 }
 
-const plusGift = () => `<span class="plus">+1 ${giftSVG(0)}</span>`;
+const plusGift = () => S.newGift
+  ? `<span class="plus">${STERNE} Sterne: ein Geschenk! ${giftSVG(0)}</span>`
+  : `<span class="plus">+1 ${starSVG(true)} noch ${starsLeft()} bis zum Geschenk</span>`;
 
 function success() {
   const t = S.task.target, result = S.tries === 0 ? 'gold' : 'silver';
   S.revealed = true; S.ghost = null;
+  finishTask(result);
   say(`<b>${pick(F().praise)}</b> ${placeValue(t)}${plusGift()}`, 'good');
   sndGood();
-  finishTask(result);
   play('cheer');
   render();
   reward(0);
@@ -1143,8 +1556,8 @@ function tapBauble(i) {
   const reveal = (result, message, kind) => {
     const from = bad.pos;
     bad.mark = 'found';
-    say(message(from), kind);
     finishTask(result);
+    say(message(from), kind);
     S.fx = null;
     bad.pos = bad.value; S.ghost = from; S.revealed = true;
     render();
@@ -1166,18 +1579,20 @@ function tip() {
   if (S.done) return;
   S.hint = true;
   $('#hintBtn').disabled = true;
-  say(`<b>${F().name}:</b> ${LEVELS[S.level].tip}${legend()}`, 'try');
+  say(`<b>${F().name}:</b> ${S.mode === 'nb' ? NB_TIP[S.level] : LEVELS[S.level].tip}${legend()}`, 'try');
   react('yay');
   render();
 }
 
 function typeDigit(d) {
+  if (S.mode === 'nb') return nbEdit(v => (v === '0' ? '' : v) + d);
   if (S.done || S.mode !== 'read' || S.typed.length >= 4) return;
   S.typed = (S.typed === '0' ? '' : S.typed) + d;
   S.ghost = null;
   sndTick(); updateButtons(); render();
 }
 function backspace() {
+  if (S.mode === 'nb') return S.task.variant === 'hang' ? nbTake(S.nb.active) : nbEdit(v => v.slice(0, -1));
   if (S.done || S.mode !== 'read') return;
   S.typed = S.typed.slice(0, -1);
   updateButtons(); render();
@@ -1256,8 +1671,9 @@ function finish() {
   $('#endText').textContent = `${gold} von ${ROUND} beim ersten Versuch` + (silver ? `, ${silver} beim zweiten.` : '.');
   $('#endArt').innerHTML = ART[S.friend];
   $('#endBubble').innerHTML = S.roundGifts
-    ? `Du hast <b>${gifts(S.roundGifts)}</b> gesammelt! Tippe eins an und pack es aus.`
-    : 'Diesmal liegt noch nichts unter dem Baum. Beim nächsten Mal klappt es bestimmt!';
+    ? `Du hast <b>${gifts(S.roundGifts)}</b> verdient! Tippe eins an und pack es aus.` + (sack.teil ? ` Noch ${starsLeft()} bis zum nächsten.` : '')
+    : sack.teil ? `Noch <b>${starsLeft()}</b>, dann gehört ein Geschenk dir!`
+      : `Für ${STERNE} richtige Aufgaben gibt es ein Geschenk. Beim nächsten Mal klappt es bestimmt!`;
   const next = S.level === 'h' ? 'z' : S.level === 'z' ? 'e' : null;
   $('#harderBtn').hidden = !next;
   if (next) $('#harderBtn').textContent = `Nächste Stufe: ${LEVELS[next].name}`;
@@ -1292,6 +1708,14 @@ function renderPresents() {
     b.onclick = () => openPresent(b);
     box.appendChild(b);
   }
+  if (sack.teil) { /* das angefangene Geschenk */
+    const n = document.createElement('div');
+    n.className = 'present next';
+    n.setAttribute('role', 'img');
+    n.setAttribute('aria-label', `Nächstes Geschenk: ${sack.teil} von ${STERNE} Sternen`);
+    n.innerHTML = `${giftSVG(3)}<span class="stars3">${starRow(sack.teil)}</span>`;
+    box.appendChild(n);
+  }
 }
 function openPresent(btn) {
   if (btn.disabled) return;
@@ -1320,8 +1744,10 @@ function openSack(from) {
   S.back = from;
   show('gifts');
   $('#sackArt').innerHTML = ART[S.friend];
+  $('#nextGift').firstElementChild.innerHTML = starRow(sack.teil);
+  $('#nextGift').lastElementChild.textContent = `Noch ${starsLeft()} bis zum nächsten Geschenk`;
   $('#sackBubble').innerHTML = !total()
-    ? 'Dein Sack ist noch leer. Jede richtig gelöste Aufgabe bringt dir ein Geschenk!'
+    ? `Dein Sack ist noch leer. Für ${STERNE} richtige Aufgaben bekommst du ein Geschenk!`
     : sack.zu ? `Du hast <b>${gifts(total())}</b> gesammelt. ${sack.zu} ${sack.zu === 1 ? 'ist' : 'sind'} noch eingepackt.`
       : `Alles ausgepackt! Du hast schon <b>${gifts(total())}</b> gesammelt.`;
   $('#resetAsk').hidden = true;
@@ -1330,7 +1756,7 @@ function openSack(from) {
 function drawSack(fresh) {
   $('#openBtn').disabled = !sack.zu;
   $('#openBtn').textContent = sack.zu ? `Auspacken (noch ${sack.zu})` : 'Nichts zum Auspacken';
-  $('#resetBtn').hidden = !total() || !$('#resetAsk').hidden;
+  $('#resetBtn').hidden = !(total() || sack.teil) || !$('#resetAsk').hidden;
   $('#foundText').textContent = `${ITEMS.filter(i => sack.auf[i[0]]).length} von ${ITEMS.length} Überraschungen entdeckt`;
   $('#shelf').innerHTML = ITEMS.map(([id, toy, name]) => {
     const n = sack.auf[id];
@@ -1363,9 +1789,13 @@ function choose(name, value) {
 }
 function updateSetup() {
   $('#hostArt').innerHTML = ART[S.friend];
-  $('#hostBubble').innerHTML = `Hallo, ich bin <b>${F().name}</b>! ${F().greet}`;
+  $('#hostBubble').innerHTML = `Hallo, ich bin <b>${F().name}</b>! ${F().greet}<br><b>${STERNE} richtige = 1 Geschenk.</b>`;
   $('#sackCount').textContent = total();
+  drawNbDesc();
   document.querySelectorAll('.friend').forEach(b => b.classList.toggle('last', b.dataset.friend === S.friend));
+}
+function drawNbDesc() {
+  $('#nbDesc').textContent = `Häng die ${nbName(document.querySelector('input[name=level]:checked').value)} auf oder trag sie ein.`;
 }
 function toSetup() { S.task = null; updateSetup(); show('start'); }
 function chooseFriend(id) {
@@ -1423,6 +1853,14 @@ function drawCardArt() {
       bauble(svg, 32, 35, 17, '?', 'red');
     } else if (key === 'place') {
       bauble(svg, 30, 35, 17, '↑', 'green');
+    } else if (key === 'nb') {
+      [12, 52].forEach(cx => {
+        el('line', { x1: cx, y1: 7, x2: cx, y2: 25, stroke: '#b07c14', 'stroke-width': 2 }, svg);
+        el('circle', { cx, cy: 36, r: 11, fill: '#fff', stroke: '#8b9bb8', 'stroke-width': 2.2, 'stroke-dasharray': '4 3' }, svg);
+        txt(svg, cx, 41, '?', { 'font-size': 14, 'font-weight': 800, fill: '#5d6f90' });
+      });
+      el('line', { x1: 32, y1: 7, x2: 32, y2: 14, stroke: '#b07c14', 'stroke-width': 2 }, svg);
+      bauble(svg, 32, 23, 9, '', 'red');
     } else {
       el('line', { x1: 17, y1: 7, x2: 17, y2: 20, stroke: '#b07c14', 'stroke-width': 2 }, svg);
       el('line', { x1: 46, y1: 7, x2: 46, y2: 28, stroke: '#b07c14', 'stroke-width': 2 }, svg);
@@ -1469,7 +1907,7 @@ function snow() {
     b.className = 'key';
     b.type = 'button';
     if (k === 'del') { b.classList.add('del'); b.innerHTML = '<svg viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h19v18H10L2 12ZM15 8l8 8M23 8l-8 8"/></svg>'; b.setAttribute('aria-label', 'Löschen'); b.onclick = backspace; }
-    else if (k === 'ok') { b.classList.add('ok'); b.id = 'okKey'; b.textContent = '✓'; b.setAttribute('aria-label', 'Prüfen'); b.onclick = checkRead; }
+    else if (k === 'ok') { b.classList.add('ok'); b.id = 'okKey'; b.textContent = '✓'; b.setAttribute('aria-label', 'Prüfen'); b.onclick = () => S.mode === 'nb' ? nbConfirm() : checkRead(); }
     else { b.textContent = k; b.onclick = () => typeDigit(String(k)); }
     b.addEventListener('pointerdown', e => e.preventDefault());
     $('#keypad').appendChild(b);
@@ -1488,13 +1926,14 @@ function snow() {
   $('#openBtn').onclick = openFromSack;
   $('#resetBtn').onclick = () => { $('#resetAsk').hidden = false; $('#resetBtn').hidden = true; };
   $('#resetNo').onclick = () => { $('#resetAsk').hidden = true; drawSack(); };
-  $('#resetYes').onclick = () => { sack = { zu: 0, auf: {} }; saveSack(); S.roundGifts = 0; S.roundItems = []; openSack(S.back); };
+  $('#resetYes').onclick = () => { sack = { zu: 0, auf: {}, teil: 0 }; saveSack(); S.roundGifts = 0; S.roundItems = []; openSack(S.back); };
   document.querySelectorAll('.soundBtn').forEach(b => b.addEventListener('click', () => {
     soundOn = !soundOn;
     store.set('kz-sound', soundOn ? 'an' : 'aus');
     drawSoundBtn(); sndTick();
   }));
 
+  document.querySelectorAll('input[name=level]').forEach(r => r.addEventListener('change', drawNbDesc));
   $('#startBtn').onclick = () => {
     S.level = document.querySelector('input[name=level]:checked').value;
     S.mode = document.querySelector('input[name=mode]:checked').value;
@@ -1507,6 +1946,8 @@ function snow() {
   $('#harderBtn').onclick = () => { S.level = S.level === 'h' ? 'z' : 'e'; choose('level', S.level); store.set('kz-level', S.level); newRound(); };
   $('#nextBtn').onclick = nextTask;
   $('#checkPlace').onclick = checkPlace;
+  $('#nbCheckBtn').onclick = nbConfirm;
+  $('#nbCheckBtn').addEventListener('pointerdown', e => e.preventDefault());
   ['#leftBtn', '#rightBtn'].forEach(id => $(id).addEventListener('pointerdown', e => e.preventDefault()));
   $('#leftBtn').onclick = () => nudge(-1);
   $('#rightBtn').onclick = () => nudge(1);
@@ -1525,6 +1966,12 @@ function snow() {
       if (/^[0-9]$/.test(e.key)) typeDigit(e.key);
       else if (e.key === 'Backspace') { e.preventDefault(); backspace(); }
       else if (e.key === 'Enter' && !onButton && !e.repeat) { e.preventDefault(); checkRead(); }
+    } else if (S.mode === 'nb') {
+      if (/^[0-9]$/.test(e.key)) typeDigit(e.key);
+      else if (e.key === 'Backspace') { e.preventDefault(); backspace(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); nbSelect(0); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); nbSelect(1); }
+      else if (e.key === 'Enter' && !onButton && !e.repeat) { e.preventDefault(); nbConfirm(); }
     } else if (S.mode === 'place') {
       if (e.key === 'ArrowLeft') { e.preventDefault(); nudge(-1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); nudge(1); }
